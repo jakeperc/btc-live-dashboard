@@ -1,20 +1,15 @@
-# Drafter notes — from the Editor, 2026-12-06
-Scope this run: market-news.js and adoption.js (editable); headlines.js and fallbacks.js read only. 5 fields touched in market-news, about 9 net words added; adoption untouched (no hint).
-Cut, yours to restore with a source: CURATED[0].detail "Holders need do nothing now." It reads as advice, and no source says it. The developers said they know of no attack; that is not the same claim. If you want the reassurance back, quote a named source.
-Softened to match the source: "promised" became "aim to draft" (CURATED[0].plain) and "said they intend to draft" (CURATED[0].detail). The developers' own words are "We intend to draft". Write "plan" or "intend", not "promise".
-Undefined, fixed: "signatures" in MARKET_THEME.milestone and .wouldChange (first mention on the theme card had no gloss). "Japan's Metaplanet" in CURATED[1].detail read as a place, so it is now "a Japanese corporate holder".
-Unsourced in CURATED[2].detail, please check: "as forecasters expected" (no source mentions forecasts) and "up from about 90 two weeks ago" (CentralBank.watch label gives only 97.2%). I may not delete a number except by cutting the sentence, so I left both.
-Still undefined, yours: "quantum-safe" (CURATED[0].detail, the only use of "quantum" on the Dashboard); "Trump Media" has no identity line anywhere on the Dashboard; MSCI's drop of Strategy states no consequence for an owner (index funds that copy it must sell its shares, if your source says so).
-No yardstick: "$4.5 billion of borrowed-money bets" (MARKET_THEME.narrative). Add one from your sources.
-Adoption (for /refresh-adoption): Strategy row says 850,849 BTC and "bought 485 BTC in the week to November 15"; the Nov 30 filing in market-news says 852,500. Trump Media row says "Added 2,520 BTC in Aug"; this week's cards show a bitcoin-secured loan and a margin call. Metaplanet row omits its possible 15% sale.
-Fallbacks (for /refresh-fallbacks): YARDSTICKS strategy-holdings is 850,849 as of Nov 16; the latest filing says 852,500.
-Headlines (locked to me): Dec 3 row gives a bare "2% chance" from bettors with no source tier; Dec 5 FALLBACK_NEWS and HISTORICAL_HIGHLIGHTS repeat the same two lines.
-Glossary proposals, to append with a URL: digital signature, post-quantum (quantum-safe), margin call, Metaplanet, Trump Media, quarter-point (rate step). Still pending from Nov 23: IBIT, futures, Nasdaq, Fear & Greed index.
-Edit volume: 5 fields, about 30 words touched, +9 net (market-news only). Nov 23: 17 fields, about 160 words.
-
-## Cold-read residue (Dec 6 hand run; every card passed, nothing sent back)
-- CURATED[0]: "They named neither Bitcoin nor the affected math" leaves a newcomer unsure whether Bitcoin's signature scheme is touched at all. One sourced sentence on what Bitcoin signs with (the secp256k1 curve, per the CoinDesk Dec 3 source) would close it.
-- CURATED[1]: does not say whether Strategy's 37% gap below cost is a paper loss or creates pressure to sell.
-- CURATED[2]: "pays no interest" is the only mechanism given, and how much of the rise is already priced in is not said.
-- CURATED[3]: does not say whether the new Swiss and Moscow access offsets the U.S. withdrawals.
-- MARKET_THEME: "second-largest weekly withdrawal on record" is a derived ranking (see market-news report); name the ranking's source in the card or drop "on record".
+# Drafter notes — from the Editor, 2026-12-07
+Scope this run: deep-analysis.js and forecast-ledger.js. 10 fields touched, about 135 words; check:plain --verify exit 1 (soft only, none in these two files' editable fields).
+Band, yours: primaryAnalysis.plain ends "Our read: a scare, not a break" with no band phrase. The 0.55 covers a three-part claim (no confirmed weakness, a company sale, no Friday above $60,000), so pinning "slightly more likely than not" on "a scare, not a break" would imply near-even odds of a break. Left as is; reword so the band attaches to the whole read.
+Softened to match the source: body[2] said "ordinary spot buyers bought only about $349 million"; the CoinDesk Dec 4 source says "$349 million in the spot market" and gives no direction. Now "against only about $349 million in actual coins" (body[2] and contrarianTake.body). Add the direction back only if a source gives it.
+Check against the source: crossCurrents[1].body and watchList[3].plain say Metaplanet may sell "up to 15%"; its notice says "approximately 15%" and that the amount "may vary". body[2] already says "about 15%".
+Cut, yours to restore in words: byCategory macro "then an October hold we called likely" — I cannot tell whether the hold happened, so a newcomer cannot either. "Calls that it goes easy stay capped at 35%" became "we now give an easier Fed at most 35%".
+Undecodable without the ledger, left as is: byCategory market-structure "an index rule, MSCI's list ... all happened". Name what happened and that we doubted it.
+Check: summary.plain names "a gentler central bank" and "how far Bitcoin would fall" as our biggest errors, but corporate has the largest average miss (Strategy under-rated 13 of 15).
+Check: headline "two-year low" against body "lowest since early 2024", which is nearly three years back.
+No yardstick: $4.5 billion of force-closed bets (body[0], crossCurrents[1].body) and the $1.8 billion fund week. YARDSTICKS has a weekly ETF-flow average to compare against.
+Repeated: Strategy's 1,195 coins appears in 5 rendered fields and 852,500 in 3 (rule 18). Keep each in one card.
+Glossary proposals, to append with a URL: futures, spot market, collateral / margin call, payrolls (jobs report), Nasdaq, quarter-point. Still pending: digital signature, post-quantum, Metaplanet, Trump Media, IBIT, Fear & Greed index.
+Edit volume: 10 fields, about 135 words. Dec 6: 5 fields, about 30 words (market-news). Nov 23: 17 fields, about 160 words.
+Return pass (after the cold-read test), 10 more fields in deep-analysis.js. Cut: crossCurrents[1].body "Friday's $4.5 billion of force-closed bets was the same loop at higher speed", to make room for what would change the read ($4.5 billion is still in body[0]; "Friday" also does not match the 24-hour-to-Dec-5 source). The cross-current pointers to the falsifiers say "late January", not "January 29", because rule 20 blocks a new date inside a card. Please write the exact date in.
+Still yours: contrarianTake.body "five earlier claims of a bottom": whose claims? The page never says. Name them. "Trump Media a few thousand" now reads as coins it could sell; confirm against your source. watchList[3].plain "Trump Media says it may turn coins into cash" and watchList[5].plain "top priority" are sourced, but no card says them; add one clause to a card.

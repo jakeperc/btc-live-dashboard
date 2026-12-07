@@ -3,55 +3,47 @@
 - **Slug:** `etfs`
 - **Category:** Market structure / ETF flows
 - **First tracked:** MAY 18, 2026
-- **Last updated:** NOV 23, 2026
-- **Status (NOV 23):** Active, **slot 1** (MARKETS — 'Bitcoin at a Two-Year Low as Technology Stocks Slump and Fund Withdrawals Grow') and **slot 5** (ETFs — new access routes) — **A FOURTH NEGATIVE WEEK, THE THIRD-LARGEST EVER, ON THE EQUITY TAPE WITH RATES EASING.** Daily (TFTC, Farside basis; revisions checked Nov 23): Nov 16 **+$8.0M** (IBIT +$76.5M — the first inflow day in 12 sessions) · Nov 17 −$239.9M · Nov 18 −$306.4M (minutes day) · Nov 19 **−$582.2M** (IBIT −$541.1M, a record) · Nov 20 **−$669.2M** (IBIT −$544.7M, a new record) → **week −$1,789.7M**; **IBIT −$1,367.5M = 76%**; four weeks ≈ −$4.34B; MTD ≈ −$4.1B (June's record −$4.51B in reach); YTD ≈ −$3.8B (Cointelegraph, secondary — do not render). **The marginal narrative was the EQUITY TAPE** (the Nasdaq −10% w/w; the 10Y 5.15 → 4.92; the half point priced out) — the record days were the Nasdaq's break days, not the Fed's (observation 19). Cohort ~25% under water ($82K vs $61K); Bitfinex via FXStreet: Q3 buyers ~19% underwater. **Ledger:** the Nov 20 row **MISS at 0.30 (0.09)** — the right side, still too high (four "positive week" rows missed in a row); ETF rule (b): ≤0.20 after four negative weeks with the cohort >20% under water and no priced event. NEW row: net flows positive in the holiday-shortened week ending Nov 27 — **0.20** (Nov 26 closed; Nov 27 half day; options expiry). Matrix final 0.20 (contagion 4th run; deficit weight 0.30 → rounded away). Slot 5: Russia's rule in force Nov 17 (30 operators by Nov 18; VTB / T-Bank not ready; no first trade reported; exchanges from Nov 22; Moscow Exchange pilot Dec 1); BBIT unlisted (row 0.70, one week left); PBIT ~Jan 2 — "doors, not demand". THESIS-008 #2's flow count restarts from the week ending Nov 27. [TFTC November](https://www.tftc.io/bitcoin-etf-flows/november-2026) · [Cointelegraph Nov 23](https://cointelegraph.com/markets/bitcoin-etfs-third-largest-weekly-outflows-1-8-billion) · [crypto.news Nov 18](https://crypto.news/russia-crypto-operators-retail-trading/)
-- **Status (NOV 16 — condensed NOV 23; git):** a third negative week (−$1,065.5M; no inflow day; IBIT 85%) on RATES with the Nasdaq UP 2.3% — the Nov 13 row MISS at 0.35; the cohort sells on any hostile channel; the Nov 20 row set at 0.30 (rule (b) amended to ≤0.30). Bank of Russia rule confirmed for Nov 17. [Goodman Macro Nov 16](https://www.goodman-macro.com/en/articles/20261116-crypto-flows/)
-- **Status (NOV 9 — condensed NOV 16; git):** the worst week since June (−$1,281.7M; one inflow day) on the Nasdaq −5.5% (Nov 5) and the jobs print (Nov 6); the Nov 6 restart row MISS at 0.55 → calibration rule 12 (restart ≥0.55 only when the Fed is marginal); the daily rule sign-consistent on both days once the marginal narrative was named. [Blockhead Nov 9](https://www.blockhead.co/2026/11/09/bitcoin-enters-cpi-week-bruised-with-rates-ai-stocks-and-washington-all-pulling-the-same-way/)
-- **Status (NOV 2 — condensed NOV 9; git):** slot 5 + the flow leg of slot 1 — October closed THREE of five weeks negative (Oct 30 −$643.3M, the largest day since Jun 25, on the theft + the Nasdaq −2.9%; week −$202.6M; October −$515.0M); the 3-of-5 row MISS at 0.55 (the sustain prior's 4th miss; THESIS-007 #2 fired); the Nov 6 restart row HELD 0.55; the wrapper edge took its first counter-instance. [The Block Nov 1](https://www.theblock.co/news/markets/2026-11-01-spot-bitcoin-etfs-largest-four-months-following-binance-hack-432270) · [TFTC October](https://www.tftc.io/bitcoin-etf-flows/october-2026)
-- **Status (OCT 24 / OCT 16 — condensed; git):** the failed bounce under $80,000 (Oct 19 +$526.6M / Oct 21 +$524.8M on calm days; Oct 22 −$635.5M on the Nasdaq −2.6% with RATES EASING — the funds followed the stock market, not the Fed); the first two outflow weeks (Oct 5–9 −$681.1M on the hawkish minutes; Oct 12–16 −$228.6M on CPI) — the funds turned net sellers on the Fed's clock.
-- **Statuses JUL 19 – OCT 7 (condensed; git):** the confirmation-then-break fortnight (JUL); the AUG 3 stall / AUG 7 restart / AUG 19 relapse; the August record (+$3.52B); the Sep 15 exit; the SEP 26 breakout run (+$2.98B while hike odds rose — the `fed→flows` rule's clean failure); the +$241M week (OCT 7).
-- **Active thesis:** THESIS-008 (0.85 — this theme is slot 1's slug and one anchor; falsifier #2 = three positive weeks running by Dec 25, restarting from the week ending Nov 27).
+- **Last updated:** DEC 7, 2026
+- **Status (DEC 7):** Active, **slot 5** (ETFs — 'Record Withdrawals From U.S. Bitcoin Funds as a Swiss Fund Opens') and the flow leg of slot 1 (MARKETS — the encryption-warning crash) — **A SIXTH NEGATIVE WEEK, THE SECOND-LARGEST EVER, ON A BITCOIN-IDIOSYNCRATIC DRIVER WITH THE NASDAQ UP AND GOLD UP.** Two weeks (TFTC, Farside basis; revisions checked Dec 6): week to Nov 27 **−$1,643.4M** (Nov 23 −$569.7M · Nov 24 −$231.6M · Nov 25 −$453.1M · Nov 27 −$389.0M; four sessions) → the Nov 27 row **MISS at 0.20 (0.04)**. Week to Dec 4 **−$1,798.9M** (Nov 30 −$423.5M · Dec 1 −$314.4M · **Dec 2 +$190.2M** — the only inflow day in ten sessions · Dec 3 −$715.6M · Dec 4 −$535.6M); **IBIT −$1,535.7M = 85%**; the second-largest week since launch (derived from the Nov 23 SoSoValue ranking — record $2.61B Feb 2025); **November −$6.2B over 20 sessions — a record month (derived; June's −$4.51B the prior record)**; six straight negative weeks Oct 30 → Dec 4 ≈ **−$7.78B**. Cohort ~43% under water ($82K basis vs $47K). **The marginal narrative was BITCOIN'S OWN SCARE** (the Dec 2 encryption warning): the Nasdaq Composite +0.2% w/w (24,186.78; +6.9% in two weeks), gold UP to ~$3,767, the 10Y 4.93 → 5.08 (Dec 3) — the first week in the series where the funds sold with EVERY macro channel benign-to-mixed; the cohort sells on any bad news, from any source (observation 20; rule (b)(e) added). ETF rule (b) amended: after six negative weeks with the cohort >40% under water, a positive-week row is ≤0.15 unless the Fed is marginal. NEW row: net flows positive in the week ending Dec 11 (FOMC inside, Fed NOT marginal) — **0.15**. Matrix final 0.15 (contagion 5th run; deficit weight 0.35). Slot 5: **BBIT LISTED on SIX Nov 26 (SIX release — the row HIT at 0.70, 0.09)**; Moscow Exchange's Dec 1 start secondary-only ("planned"); cumulative net inflows since launch $49.47B (crypto.news, secondary). THESIS-008 #2's count restarts from the week ending Dec 11 (Dec 11 / 18 / 25 the only completion). [TFTC December](https://www.tftc.io/bitcoin-etf-flows/december-2026) · [TFTC November](https://www.tftc.io/bitcoin-etf-flows/november-2026) · [SIX Nov 26](https://www.six-group.com/en/newsroom/media-releases/2026/20261126-bit-etf-issuer.html)
+- **Status (NOV 23 — condensed DEC 7; git):** a fourth negative week (−$1,789.7M, then the third-largest ever; IBIT records Nov 19/20; 76%) on the EQUITY tape with rates easing; the Nov 20 row MISS at 0.30; rule (b) ≤0.20 after four weeks; the Nov 27 row set at 0.20.
+- **Statuses JUL 19 – NOV 16 (condensed; git):** the confirmation-then-break fortnight; the August record (+$3.52B); the SEP 26 breakout run; October's three negative weeks on the Fed's clock; the −$1.28B (Nasdaq) and −$1.07B (rates) weeks of November.
+- **Active thesis:** THESIS-008 (0.90 — #2 = three positive weeks running by Dec 25) and THESIS-009 (0.55 — #4 = three positive weeks running by Jan 29).
 
-## Current state (updated NOV 23)
+## Current state (updated DEC 7)
 
-The operating rule after NOV 23: (1) fund money follows whichever narrative is MARGINAL that day — the equity tape on loud stock days (Nov 5; Nov 19–20), the Fed's next move on hot-data days (Nov 6; all of Nov 9–13); a priced decision's passing is a flow non-event; (2) the weekly SIZE follows the marginal IMPULSE (the Nasdaq's worst week in years → the third-largest outflow ever); (3) a RESTART after a priced decision needs the Fed marginal for the week AND a priced event passing inside it — otherwise a sustain row (≤0.40); in a drawdown week with the cohort >15% under water and no event ≤0.30; after four negative weeks with the cohort >20% under water ≤0.20; (4) the cohort sells on EVERY hostile channel and does not return when a channel turns benign (rates eased Nov 16–20 and the funds sold a record week) — only a priced Fed event passing with the Fed marginal has ever restarted it. Concentration: IBIT 76% of the week with two record days; no FBTC-led week outside stress (the fidelity.md restore rule still unmet).
+Operating rule: (1) fund money follows whichever narrative is MARGINAL that day — the equity tape, the Fed's next move, or (new) a Bitcoin-specific shock; a priced decision's passing is a flow non-event; (2) the weekly SIZE follows the marginal IMPULSE; (3) a RESTART after a priced decision needs the Fed marginal for the week AND a priced event passing inside it — otherwise a sustain row (≤0.40); drawdown week + cohort >15% under water + no event ≤0.30; after four negative weeks with the cohort >20% under water ≤0.20; **after six with the cohort >40% under water ≤0.15**; (4) the cohort sells on EVERY hostile channel (rates Nov 13; equities Nov 20; its own code Dec 3–4) and does not return when a channel turns benign — only a priced Fed event passing with the Fed marginal has ever restarted it (Sep 26). Concentration: IBIT 85% of the Dec 4 week; the one inflow day (Dec 2) was IBIT-led too; no FBTC-led week outside stress (fidelity.md restore rule unmet).
 
 ## Key dated facts
 
-- **NOV 9–13, 2026** — see status (the −$1,065.5M week on rates; seven straight outflow days; IBIT 85%).
-- **NOV 2–6, 2026** — the −$1,281.7M week (one inflow day) on the Nasdaq and the jobs print.
-- **OCT 5 – OCT 30, 2026 (condensed)** — the three negative October weeks; the Oct 22 equity-tape day; the Oct 30 theft day.
-- **SEP 17 – OCT 2, 2026 (condensed)** — the breakout run (+$2.98B) → the decay → the +$241M week.
-- **AUG 17 – SEP 15, 2026 (condensed)** — the August record (+$3.52B); the Sep 3 +$731M day; the Sep 15 −$450M exit.
-- **MAY–JUN 2026 (condensed)** — the exodus: the record 13-day/$4.4B streak into the Jun 2–5 cascade; June the worst month on record (~$4.5B out).
+- **NOV 30 – DEC 4, 2026** — see status (−$1,798.9M; IBIT 85%; the encryption-warning crash; the Nasdaq +0.2% w/w).
+- **NOV 23–27, 2026** — −$1,643.4M in four sessions (Thanksgiving).
+- **NOV 2–20, 2026 (condensed)** — the −$1.28B (Nasdaq), −$1.07B (rates) and −$1.79B (equity rout) weeks.
+- **OCT 5 – OCT 30 / SEP 17 – OCT 2 / AUG 17 – SEP 15 / MAY–JUN 2026 (condensed)** — the October turn; the breakout run; the August record; the June exodus.
 
 ## Causal links
 
-- ← `actors/blackrock.md` (IBIT — the swing fund on exit days)
-- ← `themes/fed-monetary-policy.md` (`fed-rate-cut-signaling → flow impulse`, medium — Fed-marginal days only; observation 17 Nov 6)
-- ← `risk-asset-relative-performance → btc-etf-rotation` (STRONG from NOV 9 — the beta leg, Nov 5)
-- ← `themes/corporate-treasuries.md` (independent clocks — heuristics #2; NOV 9 divergence: funds sold, Strategy bought)
-- → spot-price-pressure (`strong`; the mirror at size NOV 9: −$1.28B ↔ −4.5% w/w)
+- ← `actors/blackrock.md` (IBIT — 85% of the exit week)
+- ← `themes/fed-monetary-policy.md` (`fed-rate-cut-signaling → flow impulse`, medium — Fed-marginal days only; observation 20: the Fed not marginal, the funds sold on Bitcoin's own scare)
+- ← `risk-asset-relative-performance → btc-etf-rotation` (STRONG at day scale; DEC 7 a weekly COUNTER-instance — the Nasdaq up, BTC −23%)
+- ← `themes/protocol-security.md` (NEW: a protocol-confidence shock sold the funds — the adjacent-layer edge's first UNCONFOUNDED flow test, and the funds SOLD)
+- ← `themes/corporate-treasuries.md` (independent clocks — heuristics #2; DEC 7: the funds sold, Strategy bought from cash)
+- → spot-price-pressure (`strong`; DEC 7: −$1.80B ↔ −22.6% w/w — the leverage state set the amplitude, as NOV 23 said)
 
 ## Open questions
 
-1. Does the week ending Nov 20 print positive (row 0.30) after the Nov 15 flush — the first dip-buying since the Oct 22 bounce — or does a fourth negative week make this the longest run since June?
-2. Who is selling now: September's late buyers at a loss (−21%) or rate-sensitive allocators? Nov 9–13 says the rates channel alone is enough.
-3. The BTC/Nasdaq + BTC/SOXX + BTC/10Y vs weekly-flows tabulation (eight instances) — owed at consolidation.
-4. The YTD figure (≈ −$2.0B after two $1B+ weeks — secondary arithmetic) — confirm on TFTC's monthly sums before it renders.
-5. Does the Dec 9 decision (95% priced) produce a RESTART in the week after (the pattern's next clean test) if the equity tape is quiet?
+1. Does the week ending Dec 11 (FOMC inside; row 0.15) print positive after a 23% fall, or does the scare's fade bring no money back (as the Binance-theft fade did not)?
+2. Who sold Dec 3–4: the late buyers of September at a 40%+ loss, or allocators treating the warning as a tail risk to the asset class? (The Dec 2 inflow day says some bought the dip on the day of the warning.)
+3. The BTC/Nasdaq + BTC/SOXX + BTC/10Y vs weekly-flows tabulation (ten instances; the Dec 4 week is the idiosyncratic outlier) — owed at consolidation.
+4. BBIT / Moscow Exchange demand figures — none found; "doors, not demand".
 
 ## Upcoming catalysts
 
 | Date / window | Catalyst | Why it matters |
 |---|---|---|
-| Nov 20 / 27 / Dec 4 … Dec 25 | weekly flow prints | the Nov 20 row 0.30; THESIS-008 #2's three-week count |
-| Nov 18 / Nov 25 | FOMC minutes / October PCE | the Fed-marginal daily rule's next tests |
-| Nov 17 / Dec 1 | Russia retail rule in force / Moscow Exchange trading | slot 5 — doors, not demand yet |
-| by Nov 30 | BBIT SIX listing (row 0.70) | the first Swiss retail wrapper |
-| Dec 9 → Dec 18 | FOMC + the week after | the post-event-relief pattern's clean test |
+| Dec 11 / 18 / 25 | weekly flow prints | the Dec 11 row 0.15; THESIS-008 #2 / THESIS-009 #4 counts |
+| Dec 9 → Dec 18 | FOMC + the week after | the post-event-relief pattern — NOT a clean test (the Fed not marginal) |
+| Jan 2027 | PBIT (iShares managed-protection) effective | a new wrapper, not new demand |
 
 ## Press / source bias notes
 
-- `farside.co.uk/btc` 403 for the tenth run; `tftc.io`'s monthly table is the canonical restatement (Farside basis); Blockhead agreed on the week total. Phrase weekly totals as "about".
-- Press extrapolates single days into trends; the weekly print is the unit. Name the marginal narrative before reading a day's sign.
+- `farside.co.uk/btc` 403 (12th run); `tftc.io` canonical (Farside basis); crypto.news agreed on the week ($1.80B). Phrase weekly totals as "about". "Record month" and "second-largest week" are DERIVED rankings — name the baseline (the Nov 23 SoSoValue table) when rendered.
