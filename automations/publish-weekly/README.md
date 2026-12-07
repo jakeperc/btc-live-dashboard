@@ -22,7 +22,7 @@ Hand-made code changes are a different thing and still go through a branch and p
 ## Workflow
 
 0. **Read** `.claude/commands/publish-weekly.md` (the steps) and this file.
-1. **Preflight** — on `master`, clean tree (ignored files and last week's `automations/publish-weekly/last-run.md` excepted), `git pull --ff-only origin master`. Any other dirty file or a non-fast-forward is a stop: the robot never commits a half-finished edit and never merges.
+1. **Preflight** — clean tree (ignored files and last week's `automations/publish-weekly/last-run.md` excepted), `git fetch origin`, on `master`, `git pull --ff-only origin master`. Any other dirty file or a non-fast-forward is a stop: the robot never commits a half-finished edit and never merges. If the checkout is on another branch that is already fully contained in `origin/master` (`git merge-base --is-ancestor HEAD origin/master`), the Publisher switches back to `master` and says so in `last-run.md`. A merged branch holds nothing `master` lacks, so the switch loses nothing. This was added after Nov 30 2026, when a merged fix branch left checked out cost a week (issue #4). A branch with unmerged commits is still a stop.
 2. **Refresh** — `/refresh-all $ARGUMENTS`. Cadence gate, Phase 1 agents, deep-analysis, Editor, cold-read test, one `npm run build`, manifest update. Its rules are its own (`automations/refresh-all/README.md`).
 3. **Nothing changed** — if `git status --porcelain src/data automations` is empty, record and stop.
 4. **Verify** — `npm test` must exit 0.
@@ -35,12 +35,15 @@ Hand-made code changes are a different thing and still go through a branch and p
 
 | Condition | What happens |
 |---|---|
-| not on `master`, dirty tree (other than last week's `last-run.md`), non-fast-forward pull | stop before the refresh; `last-run.md` says why |
+| on a branch with commits not in `origin/master`, dirty tree (other than last week's `last-run.md`), non-fast-forward pull | stop before the refresh; `last-run.md` says why |
+| on a branch already merged into `origin/master` | not a stop: switch to `master`, note it in `last-run.md`, carry on |
 | `/refresh-all` ended on plain-language exit 3 it could not restore, or `npm run build` failed | stop; last week's `dist/` and page stay live |
 | `npm test` fails | stop; report the failing check |
 | `pages.yml` fails after the push | reported, not retried; the previous deploy is still served, the commit is on `master` for Jake to look at |
 
 Every stop writes `automations/publish-weekly/last-run.md` first. The desktop app also notifies the session that created the task when a run finishes.
+
+**Neither of those reaches anyone reliably.** On Nov 30 2026 the stop was written to `last-run.md` and nobody read it for a week. So `.github/workflows/freshness.yml` checks from outside the machine. Every day it fails when the newest `Weekly refresh` commit on `master` is more than 8 days old, and GitHub emails the owner about a failed scheduled run. It catches every reason the page can go stale: a preflight stop, a failed gate, the desktop app being closed, or the scheduled task being paused or deleted.
 
 ## Running it by hand
 

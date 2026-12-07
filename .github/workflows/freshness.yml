@@ -1,0 +1,35 @@
+# Fail loudly (GitHub emails the owner about a failed scheduled run) when the weekly refresh
+# has not reached master for more than 8 days. The Monday publisher (/publish-weekly) runs on
+# one machine and records a stop only in a local file. On Nov 30 2026 a preflight stop went
+# unseen for a week (issue #4). This check runs outside that machine, so it catches every
+# cause: a preflight stop, a failed gate, the desktop app closed, or the task paused or deleted.
+name: Freshness check
+
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the last weekly refresh
+        run: |
+          # Scheduled runs and hand-run force-runs both commit with the subject "Weekly refresh (...)".
+          last=$(git log -1 --grep='^Weekly refresh' --format=%cI origin/master 2>/dev/null || git log -1 --grep='^Weekly refresh' --format=%cI HEAD)
+          subject=$(git log -1 --grep='^Weekly refresh' --format=%s HEAD)
+          if [ -z "$last" ]; then echo "::error::No 'Weekly refresh' commit found on master."; exit 1; fi
+          age_days=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
+          echo "Last weekly refresh: $last ($age_days days ago) — $subject"
+          # A normal week is 7 days Monday to Monday. 8 or more means at least one Monday was missed.
+          if [ "$age_days" -ge 8 ]; then
+            echo "::error::The weekly refresh has not been published for $age_days days (last: $last). Read automations/publish-weekly/last-run.md on the publishing machine."
+            exit 1
+          fi
