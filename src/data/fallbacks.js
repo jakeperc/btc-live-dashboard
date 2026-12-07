@@ -2,9 +2,9 @@
 // Owner: /refresh-fallbacks (quarterly).
 // Do not Read src/BitcoinDashboard.jsx to edit these — edit this file instead.
 
-export const FALLBACK_MINED = 20112712;
+export const FALLBACK_MINED = 20119925;
 export const FALLBACK_BLOCK = 976110;
-export const FALLBACK_PRICE = 64578;
+export const FALLBACK_PRICE = 47204;
 export const FALLBACK_ATH = 126080.00;
 export const FALLBACK_ATH_DATE = "2025-10-06T18:57:42.558Z";
 

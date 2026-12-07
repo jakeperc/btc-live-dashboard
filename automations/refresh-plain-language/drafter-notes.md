@@ -1,22 +1,20 @@
-# Drafter notes — from the Editor, 2026-11-23
-Over cap, now fixed by rewording with no facts cut: byCategory etf and market-structure plain (32/30 each), resolved[1].lesson (46/45), resolved[6].lesson (47/45). Plain lines in the ledger are getting close to 30 words. Write to about 25.
-Fact to reconcile (I may only cut): MARKET_THEME.narrative says about $1.8 billion of borrowed-money bets were force-closed "in a day", but primaryAnalysis.body[0] says $2.4 billion "in the 24 hours to late Friday". Both are sourced, but the reader sees two numbers for one event. Use one, or say why they differ.
-Misreads I fixed (keep them fixed at the source). body[1]: "Nvidia, the chipmaker; it fell 5% on Friday" read as Nvidia, but your source has the Nasdaq at -5% and Nvidia at -12%. body[0]: "a crypto fear gauge sat near 11 of 100" read as low fear, so I added 'extreme fear' from your own source label. body[3]: "Six times as much ... went to buying back" had no comparison, so I added "as went to Bitcoin". watchList[5].plain: "moved to judges" read as the bill going to court.
-Dialect I replaced: "did the selling" / "Stocks sold Bitcoin" (headline, body[0], crossCurrents[0].title), "broke down", "its own paper" and "the company's machine" (crossCurrents[1].body), "channel", "permitting bill" (crossCurrents[2].body, for the second week running: your cards call it the energy bill), "bear market" and "bear" (contrarianTake, Tier 1), "landed" (ledger).
-Over-certain: crossCurrents[0].plain said "Whichever market is in trouble, Bitcoin falls with it" on two weeks of evidence. It now reads "Lately ... has fallen with it".
-Still undefined, yours. MARKET_THEME.milestone: "Trump Media's lenders may demand cash" is the first mention on the Dashboard, with no identity and no reason it matters. At 58 of 60 words I could not add either. "Quarter point" and "half point" are never explained as rate steps (CURATED[0], watch rows). "0.3%" (CURATED[0].detail, watchList[4].signal): say it is a one-month price rise.
-Still undefined, continued. watchList[5].signal: "the rules barring officials from profiting from crypto" is never introduced. watchList[1].signal: "the share machine". byCategory macro (unchanged): "tough-side surprises" and "calls that it goes easy stay capped at 35%" read as a house rule, so say it in words.
-Missing consequence: crossCurrents[1].plain never says why index-fund selling matters to an owner. The body does: it could stop Strategy's buying. I could not fit that at 29 of 30 words. CURATED[2].plain never says the bill would name Bitcoin's regulator. My fix went over the 25-word limit for a Tier 1 opening sentence, so I restored your wording. Write it in yourself.
-Noticed, not mine: themeInteractions.adjustments[].reasoning is all ledger dialect (MISS, HELD, REGIME CONTAGION, "heuristics #3"). If any surface renders it, it should not.
-Locked, yours: resolved[0].event (Fog 14.7) and resolved[40].event, "petition" (Fog 14.1). No watchList[].event or falsificationConditions[] needed a glyph fix this week.
-Duplication (rule 18): 300,000 rubles in 3 rendered fields and 1,000 coins in 3. Reference the card rather than restating it. I may not delete numbers.
-Acronyms: CNBC and VTB are glossed inline (CURATED[0], [3]). IBIT appears only in source labels and in older, locked ledger events, and so do BIP-361/BIP-110. USBTC, ASIC, OCC, FTX and IOU are outside this week's files.
-Glossary proposals, for you to append with a URL: IBIT (it recurs every week), futures, bear market, Nasdaq, Fear & Greed index, and rate "point". Still pending: SEC, OCC, share premium, Bitcoin funds, inflation, filing, bonds, MEXC, stablecoin.
-Edit volume: 17 fields, about 160 words (deep-analysis 12, ledger 5; one market-news edit was reverted). Nov 16: 24 fields, about 480; Nov 9: 28, about 290; Nov 2: 23, about 130. This is down but still not converging: most fixes were misreads and dialect that a cold read at the source would catch.
+# Drafter notes — from the Editor, 2026-12-06
+Scope this run: market-news.js and adoption.js (editable); headlines.js and fallbacks.js read only. 5 fields touched in market-news, about 9 net words added; adoption untouched (no hint).
+Cut, yours to restore with a source: CURATED[0].detail "Holders need do nothing now." It reads as advice, and no source says it. The developers said they know of no attack; that is not the same claim. If you want the reassurance back, quote a named source.
+Softened to match the source: "promised" became "aim to draft" (CURATED[0].plain) and "said they intend to draft" (CURATED[0].detail). The developers' own words are "We intend to draft". Write "plan" or "intend", not "promise".
+Undefined, fixed: "signatures" in MARKET_THEME.milestone and .wouldChange (first mention on the theme card had no gloss). "Japan's Metaplanet" in CURATED[1].detail read as a place, so it is now "a Japanese corporate holder".
+Unsourced in CURATED[2].detail, please check: "as forecasters expected" (no source mentions forecasts) and "up from about 90 two weeks ago" (CentralBank.watch label gives only 97.2%). I may not delete a number except by cutting the sentence, so I left both.
+Still undefined, yours: "quantum-safe" (CURATED[0].detail, the only use of "quantum" on the Dashboard); "Trump Media" has no identity line anywhere on the Dashboard; MSCI's drop of Strategy states no consequence for an owner (index funds that copy it must sell its shares, if your source says so).
+No yardstick: "$4.5 billion of borrowed-money bets" (MARKET_THEME.narrative). Add one from your sources.
+Adoption (for /refresh-adoption): Strategy row says 850,849 BTC and "bought 485 BTC in the week to November 15"; the Nov 30 filing in market-news says 852,500. Trump Media row says "Added 2,520 BTC in Aug"; this week's cards show a bitcoin-secured loan and a margin call. Metaplanet row omits its possible 15% sale.
+Fallbacks (for /refresh-fallbacks): YARDSTICKS strategy-holdings is 850,849 as of Nov 16; the latest filing says 852,500.
+Headlines (locked to me): Dec 3 row gives a bare "2% chance" from bettors with no source tier; Dec 5 FALLBACK_NEWS and HISTORICAL_HIGHLIGHTS repeat the same two lines.
+Glossary proposals, to append with a URL: digital signature, post-quantum (quantum-safe), margin call, Metaplanet, Trump Media, quarter-point (rate step). Still pending from Nov 23: IBIT, futures, Nasdaq, Fear & Greed index.
+Edit volume: 5 fields, about 30 words touched, +9 net (market-news only). Nov 23: 17 fields, about 160 words.
 
-## Cold-read test (Nov 23, added by the orchestrator)
-
-- All Tier 1 and Tier 2 cards answered "what happened" and "why it matters" from the text alone.
-- The three cross-currents gave the cold reader no "what would change our mind" line. Each needs one sentence naming its own test inside `body`.
-- Watch rows: "Last time: 30%" and "Last time: 95%" were read as this week's odds (the rows are 20% and 90%). Say "Last week we said 30%; now 20%".
-- Named but not explained for a newcomer: MSCI, preferred shares, index funds, 10-year borrowing rate, "close" as a price, CoinGecko, Greenwich time, Treasury Secretary Bessent.
+## Cold-read residue (Dec 6 hand run; every card passed, nothing sent back)
+- CURATED[0]: "They named neither Bitcoin nor the affected math" leaves a newcomer unsure whether Bitcoin's signature scheme is touched at all. One sourced sentence on what Bitcoin signs with (the secp256k1 curve, per the CoinDesk Dec 3 source) would close it.
+- CURATED[1]: does not say whether Strategy's 37% gap below cost is a paper loss or creates pressure to sell.
+- CURATED[2]: "pays no interest" is the only mechanism given, and how much of the rise is already priced in is not said.
+- CURATED[3]: does not say whether the new Swiss and Moscow access offsets the U.S. withdrawals.
+- MARKET_THEME: "second-largest weekly withdrawal on record" is a derived ranking (see market-news report); name the ranking's source in the card or drop "on record".

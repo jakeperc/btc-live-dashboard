@@ -1,119 +1,96 @@
 # refresh-market-news Last-Run Artifacts
-**Run Date:** November 23, 2026 (~11:05–11:20 UTC; Monday) — weekly cadence run inside `/refresh-all` (no force hint)
-**Research Window:** Nov 16 – Nov 23, 2026, weighted to dated primary-source developments after Nov 15 (last write: Nov 16 run, slate dated NOV 15)
-**Previous asOf:** NOV 15, 2026 (low about $62,000 Nov 15; ETFs −$1.07B week; Dec-hike odds 97–100% with a half point in play; Strategy 850,364 BTC about 14% below cost)
-**Current asOf:** NOV 21, 2026 (low $55,130 early Nov 21, lowest since September 2024; back above $60,000 the same day; weekly close $61,172, −6.3%, seventh straight weekly loss; $61,322 at 11:06 UTC Nov 23, 51.4% below ATH; Nasdaq about −10% on the week, worst since March 2020; ETFs −$1.79B Nov 16–20, third-largest week on record; half-point December hike priced out, quarter point about 90%; 10-year 4.92% Nov 20; Strategy 850,849 BTC at $75,452 average, about 19% below cost at $61,300)
-**4-week cutoff used for HISTORICAL_HIGHLIGHTS:** Oct 24, 2026 (asOf − 28 days); nothing in the prior list was older, so all drops were for the 14-item cap
-**Rebuild:** NOT run (orchestrator builds once at the end). `npm run check:schema` clean (10 modules). `npm run check:plain -- --file src/data/market-news.js`: first pass exit 1 (hard 0; soft 6: two details 158/160 words, three Tier 1 openers 27–28 words, "preferred"); one fix pass; second pass **exit 0 (soft 0)**. `headlines.js`: **exit 0**. Dashboard tab 1,203 words, ~6 min; Headlines 712 words.
+**Run Date:** December 6, 2026 (about 02:55–03:15 UTC Dec 7; Sunday evening in New York) — weekly cadence run done by hand; the Nov 30 run was missed
+**Research Window:** Nov 23 – Dec 6, 2026 (two weeks)
+**Previous asOf:** NOV 21, 2026 (low $55,130; $61,322 on Nov 23; ETFs −$1.79B week; quarter-point December rise about 90%; Strategy 850,849 BTC about 19% below cost)
+**Current asOf:** DEC 5, 2026 (hourly low $41,334 at 13:00 UTC Dec 5; $47,204 at 02:59 UTC Dec 7; weekly close $46,403, −22.6%, ninth straight weekly loss; 62.6% below ATH)
+**4-week cutoff used for HISTORICAL_HIGHLIGHTS:** Nov 7, 2026 (asOf − 28 days)
+**Rebuild:** NOT run (orchestrator builds once at the end). `npm run check:plain -- --file src/data/market-news.js`: first pass **exit 0** (hard 0, soft 0), so no fix pass or re-run was needed. `npm run check:schema` clean (10 modules). `headlines.js`: one soft finding (36 words vs 35) fixed by removing one word; not re-run.
+**Edit method:** block-anchored splices (one per constant) rather than per-line `Edit` calls; `NEWS_FEEDS`, file headers and `SIX_MONTH_HIGHLIGHTS` untouched (confirmed by diff).
 
 ## Day-of-week anchor
-- Nov 23, 2026 is a **Monday**. Nov 16 (Strategy 8-K) Monday; Nov 17 (Russia rule in force; Nvidia results after the close) Tuesday; Nov 18 (FOMC minutes, Waller on CNBC, Senate cloture 65–31) Wednesday; Nov 19 (Senate passes permitting 62–33; Anthropic's Nasdaq debut; IBIT −$541.1M) Thursday; Nov 20 (tech rout, Bitcoin below $60,000, IBIT −$544.7M, Bitcoin Core fix) Friday; Nov 21 (low $55,130, rebound, Kraken CAD dislocation) Saturday; Nov 22 (Bessent remarks) Sunday.
-- Strategy's weekly 8-K for Nov 16–22: **not on EDGAR at 11:13 UTC Nov 23** (latest 8-K filed Nov 16, accession 0001193125-26-462151, accepted 13:00 UTC; these filings usually land about 13:00 UTC Monday). The card says nothing about this week's filing. `/refresh-deep-analysis` should re-check EDGAR (CIK 0001050446) before writing anything about Nov 16–22 purchases.
+- Dec 6, 2026 is a **Sunday**. Nov 23 Mon (Strategy 8-K) · Nov 25 Wed (October PCE) · Nov 26 Thu (Thanksgiving; BBIT lists in Zurich) · Nov 30 Mon (Strategy 8-K; MSCI deletion at the close; Trump Media repays notes) · Dec 2 Wed (NSA advisory and ONCD/NSA/CISA joint statement) · Dec 3 Thu (Bitcoin to about $50,800; developers' statement) · Dec 4 Fri (fall below $42,000 late in the day) · Dec 5 Sat (low; Anthropic/OpenAI statement) · Dec 9 Wed (FOMC decision) · Dec 10 Thu (November CPI) · Dec 11 Fri (government funding expires).
+- Strategy's weekly 8-K for Nov 30–Dec 6: **not on EDGAR at 03:00 UTC Dec 7** (latest 8-K filed Nov 30, accession 0001193125-26-480940). These land about 13:00 UTC Monday. `/refresh-deep-analysis` should check EDGAR (CIK 0001050446) before writing anything about purchases or sales during the fall.
 
-## Current BTC price range for the week (validated)
-- CoinGecko API, Nov 23 11:06 UTC: **$61,322**; 24h $60,358–$61,796; +0.7% 24h; −5.0% 7d (rolling); −17.2% 14d; −23.9% 30d; **−51.4% from ATH $126,080** (Oct 6, 2025). Market cap $1.23T.
-- CoinGecko daily points (00:00 UTC): Nov 16 $65,305 · Nov 17 $64,841 · Nov 18 $64,889 · Nov 19 $62,997 · Nov 20 $61,921 · Nov 21 $58,818 · Nov 22 $60,121 · **Nov 23 $61,172 (weekly close; −6.3% from the Nov 16 open)**.
-- CoinGecko hourly (4-day chart): Nov 20 15:00 UTC $61,679 → 16:00 $59,402 → 21:00 $58,300; Nov 21 03:00 $58,510 → 04:00 $56,643 → 05:00 $56,229 → **06:00 $55,711 (hourly low)** → 07:00 $57,952 → 14:00 $60,512; week's hourly high $63,978 at 14:00 UTC Nov 19.
-- **Low: $55,130** early Saturday Nov 21 (CoinDesk Nov 21 and Nov 23; FXStreet Nov 23 "new yearly low of $55,130 on Saturday"; Kraken USD pair $55,100). CoinDesk: "weakest level since **September 2024**"; rebound of more than 9% to about $60,300 by early afternoon ET Nov 21. First time below $60,000 since early July (CoinDesk/Cointelegraph Nov 20).
-- The summer low is quoted inconsistently: $57,700 "June–July bear-market low" (CoinDesk Nov 20), "under $58,000 in June" (CoinDesk Nov 20 late), $59,517 on June 28 (The Block, earlier), $58,566 July 1 (CryptoTicker, earlier). The cards give no figure for it — do not quote one without picking a source.
-- Seventh straight weekly loss (FXStreet Nov 23: "corrected over 6% last week, its seventh straight weekly loss"). Down 28% for the quarter (CoinDesk Nov 20).
-- Liquidations: about $1.5B in 24h by midday Nov 20; **$2.40B** in 24h late Nov 20 ET (CoinGlass via CoinDesk; Bitcoin futures more than $1B; largest single order a $51.71M long); **about $1.8B** in 24h by Nov 21 afternoon, $1.3B of it longs (CoinGlass via CoinDesk). The cards use $1.8B.
-- Fear & Greed (alternative.me): Nov 16 10 · Nov 17 12 · Nov 18 11 · Nov 19 10 · Nov 20 12 · Nov 21 12 · Nov 22 11 · Nov 23 11 ("Extreme Fear" throughout).
-- Holders realized more than $11.3B of losses over seven days, about eight times the gains (CryptoQuant via CoinDesk Nov 21) — not used in the cards.
-- Kraken: on the night of Nov 20–21 ET its Canadian-dollar order book decoupled; Bitcoin traded as low as C$24,250 (about US$17,000), nearly 70% below global prices, in the 15 minutes after 3 a.m. ET Saturday; about 245 BTC traded 1:30–4:45 a.m. ET below C$50,000 on average; Kraken says no breach and "executed trades stand"; no cause named (CoinDesk Nov 23; the article's own weekday/date labels are inconsistent — "Friday November 22" — so the cards date it Nov 21).
+## Price (validated, CoinGecko API)
+- Dec 7 02:59 UTC: **$47,204**; 24h range $43,426–$47,139; +8.0% 24h; −21.2% 7d; −22.4% 14d; −37.9% 30d; **−62.6% from ATH $126,080** (Oct 6, 2025); market cap $950B.
+- Daily 00:00 UTC: Nov 23 $61,172 · Nov 24 $61,228 · Nov 25 $59,759 · Nov 26 $60,374 · Nov 27 $60,510 · Nov 28 $59,872 · Nov 29 $59,331 · **Nov 30 $59,963** (week −2.0%, eighth weekly loss) · Dec 1 $59,552 · Dec 2 $59,633 · Dec 3 $58,890 · Dec 4 $52,886 · Dec 5 $45,365 · Dec 6 $43,042 · **Dec 7 $46,403** (week −22.6%, ninth weekly loss). The weekly-loss count is computed from these closes plus last run's "seventh".
+- Hourly: Dec 3 03:00 $59,251 → 12:00 $52,441; Dec 4 18:00 $50,140 → 21:00 $48,711; Dec 5 00:00 $45,365; **hourly low $41,334 at 13:00 UTC Dec 5**; Dec 6 21:00 $46,747.
+- Press lows differ: CoinDesk "about $41,700 late Friday" (Dec 4 piece) and "about $41,400" (Dec 5 piece). The cards say "about $41,300" (CoinGecko hourly).
+- **"Lowest since":** outlets disagree (January 2024 vs February 2024); CoinDesk made no claim for the Dec 5 low. CoinGecko's free API does not serve 2024 history. The cards say "its lowest since early 2024". CoinDesk does say the Dec 3 low of $50,800 was the lowest since August 2024.
+- Liquidations: more than **$4.48B** in 24h, $3.66B longs (CoinGlass via CoinDesk Dec 5). Net futures selling about $8.3B since Thursday morning vs $349M spot (CoinGlass via CoinDesk Dec 4). Other outlets quote $3.79B and $3.91B for earlier windows — not used.
+- Fear & Greed: Nov 30 19 · Dec 1 12 · Dec 2 12 · Dec 3 13 · Dec 4 6 · Dec 5 9 · Dec 6 8 · Dec 7 6.
 
-## Cross-asset (validated, secondary press)
-- CoinDesk Nov 23: "the Nasdaq fell 10.4% last week, its largest drop since the March 2020 COVID crash"; VIX +86% on the week. Search results (Reuters/CNBC/investingLive figures via secondary pages, not fetched): Nasdaq-100 −10.43%, Nasdaq Composite about −10.0% (close 22,617.73, −2.7% year to date), S&P 500 −8.61% to 6,910.39 (worst week since April 2025), Dow about −8%, Philadelphia Semiconductor Index about −17%, VIX 35.89. The cards say "about 10%" and name only the Nasdaq.
-- Friday Nov 20 (CoinDesk live blog): Nasdaq 100 finished −5.5%; semiconductor index −10%; Nvidia about −12% (one section says nearly 14%) after Reuters reported SEC enforcement staff are examining its accounting; Anthropic priced its IPO at $83, closed its first day (Thursday Nov 19) at $97 after a $114 high, and was about $86 midday Friday; Kospi −5%+; gold as low as $3,515 (lowest since September 2025), silver $41; WTI about $82; dollar index 103.6; VIX toward 32. Crypto shares at the close: **Strategy −9.7%**, Coinbase −6.3%, Galaxy −8.9%, MARA −18.6%, IREN −18%, Hut 8 −17.7%.
-- Nvidia: Q3 revenue reported Nov 17 as $115.8B, +103% (search result; not fetched from investor.nvidia.com). Press describe it as the first report "without Jensen Huang" and date his departure Nov 12 — **not verified against a primary source; not used in the cards.**
-- Nov 22 (FXStreet Nov 23): Treasury Secretary Bessent warned the Fed risks overtightening; Trump said he is inclined to resume strikes on Iran in the new year absent a deal; oil fell; the dollar retreated from a 19-month high. Not used in the cards.
+## The encryption warning (primary partly unreachable)
+- **nsa.gov and media.defense.gov returned HTTP 403 to automated fetches.** Not read directly: the NSA press release (…/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/), the ONCD/NSA/CISA joint statement (…/Article/4662453/…) and the advisory PDF (media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF). The cards cite CoinDesk for the government's words and do not link these URLs.
+- As reported (CoinDesk Dec 3; quotations also reproduced by cryptographer Filippo Valsorda's Dec 2 post): the joint statement says frontier AI companies disclosed "recent discoveries" and that these "do not present an immediate and widespread threat"; no agency named the discoveries, the companies, the affected math or Bitcoin. Valsorda reads the advisory as implying 256-bit elliptic curves may be weaker than thought; Adam Back and Rob Joyce disagree. Interpretation, not fact — not in the cards.
+- **Anthropic/OpenAI joint statement, Dec 5 (fetched):** weaknesses "are in the underlying mathematics and have always existed"; "do not affect NIST's post-quantum standards and they aren't an immediate threat to the public"; unrelated to Anthropic's lattice papers; reported to the U.S. government; methods withheld; own migration targeted for the first half of 2027. No mention of Bitcoin or elliptic curves.
+- **Developers' statement, Dec 3 (fetched, Delving Bitcoin):** nine signers (Poinsot, Fields, Sanders, Nick, Corallo, Ford, Murch, Wuille, Ruffing); post-quantum signatures "our top priority"; proposals "by the end of January 2027" covering a signature scheme, Script integration and at least one new output type; "We are not aware of any concrete attacks, and have no non-public information".
+- Standard Chartered cut its year-end target to $60,000 from $100,000 and estimated about 2 million BTC in wallets with visible keys (CoinDesk Dec 5) — not used in the cards.
 
-## ETF flow totals (validated)
-- Daily (TFTC tracker, Farside-matched; updated Nov 20, revisions checked Nov 23 05:00 ET): Nov 16 **+$8.0M** (IBIT +$76.5M) · Nov 17 −$239.9M (IBIT −$209.5M) · Nov 18 −$306.4M (IBIT −$148.7M) · Nov 19 −$582.2M (IBIT −$541.1M) · Nov 20 −$669.2M (IBIT −$544.7M).
-- **Week Nov 16–20: −$1,789.7M**; IBIT −$1,367.5M, about 76%. Third straight week above $1B (−$1,281.7M, −$1,065.5M, −$1,789.7M); fourth straight week of net outflows, $4.34B (Cointelegraph/SoSoValue).
-- Cointelegraph Nov 23 (SoSoValue): **third-largest weekly outflow since launch**; record $2.61B (week ended Feb 28, 2025); second is the week ended June 26, 2026, about $2M larger. FXStreet (SoSoValue) calls it "the highest weekly outflow since the end of June". IBIT single-day records: $541.1M Nov 19 (beat $528.3M on Jan 30), then $544.7M Nov 20.
-- Month to date (15 trading days): **about −$4.14B**, about 8% short of June's record month (−$4.51B). Year to date roughly −$3.8B (Cointelegraph). Total ETF assets about $77.7B on Nov 18 (Cointelegraph Nov 19 headline; not fetched).
-- Nov 16's small inflow ended IBIT's 11-session outflow streak (Cointelegraph Nov 17 headline).
-- Farside's own page was not retried (bot challenge last week).
+## ETF flows (validated, TFTC tracker, Farside-matched)
+- Nov 23 −$569.7M · Nov 24 −$231.6M · Nov 25 −$453.1M · Nov 27 −$389.0M → **week −$1,643.4M** (four sessions).
+- Nov 30 −$423.5M · Dec 1 −$314.4M · Dec 2 +$190.2M · Dec 3 −$715.6M · Dec 4 −$535.6M → **week −$1,798.9M**; IBIT −$1,535.7M, about 85%.
+- **November: −$6.2B** over 20 trading days. **Derived:** called a record month because last run's sources put the prior record at June 2026 (−$4.51B). No outlet fetched this run states "record month".
+- **Derived:** "second-largest weekly withdrawal on record" — the Nov 23 Cointelegraph/SoSoValue ranking (record $2.61B; June 26 week about $1.792B; Nov 20 week $1.79B) plus this week's $1,798.9M. Secondary outlets (not fetched) say the same.
+- Cumulative net inflows since launch $49.47B (Farside via crypto.news Dec 5). Streak of outflow weeks omitted: outlets disagree (fifth vs sixth).
 
-## Strategy's latest holdings figure
-- **850,849 BTC as of Nov 15, 2026** — 8-K filed **Nov 16, 2026**: 485 BTC bought Nov 9–15 for $33.4M at $68,887 average; aggregate cost $64.20B, **average $75,452**; funded by MSTR ATM sales (2,087,040 shares, $244.7M net: $33.4M to bitcoin, $206.3M to STRC repurchases, $5.0M to USD Cash); 2,282,510 STRC repurchased for $228.1M ($21.8M of it from interest income); no preferred ATM sales; USD Reserve $4.75B (used $18.9M for dividends), USD Cash $151.2M; MSTR ATM capacity $18.09B; preferred repurchase capacity $332.2M; $1.0B common buyback untouched; STRC dividend rate held at 12.00% for December. No mention of MSCI or bitcoin sales.
-- At $61,300 the stake is worth about $52.2B, **about 19% below cost** (18.8%; was about 14% a week ago). At the $55,130 low it was about 27% below.
-- 485 BTC is about one day of new supply (450 a day) and less than half the prior week's 1,036.
-- MSTR: −8.45% to $102.2 premarket Nov 16 (Cointelegraph); −9.7% on Nov 20 (CoinDesk). No Nov 20 closing price located — do not quote one.
-- `YARDSTICKS.strategy-holdings` (849,000, asOf 2026-10-19) still rounds acceptably; `/refresh-fallbacks` may bump to the Nov 16 8-K. `FALLBACK_PRICE` (64,578) is now about 5% above the market.
-- **MSCI:** unchanged since Nov 11 — deletion effective as of the close of **Nov 30**; funds tracking MSCI's global indexes hold about 3.1% of Strategy's basic shares. No new MSCI or Strategy statement found this week.
-- **Trump Media:** no new filing or financing announcement found for the Nov 30 noteholder put ($976.8M notes; $182.3M cash at Sept 30; plan per the interim CEO is cash plus borrowing). Shares about $4.20 (search result). Watch for an 8-K after Nov 30.
+## Strategy and other corporate holders
+- **8-K Nov 23** (Nov 16–22): 457 BTC, $29.6M, $64,898 average; 851,305 BTC; preferred buyback program raised to $4.0B; up to $1.0B moved from USD Reserve to USD Cash.
+- **8-K Nov 30** (Nov 23–29): **1,195 BTC, $71.5M, $59,842 average; 852,500 BTC at $75,424 average, $64.30B cost**; $227.1M of STRC repurchased from USD Cash; USD Reserve $3.71B, USD Cash $810.6M. Neither filing reports a bitcoin sale.
+- At $47,200 the stake is worth about $40.2B, **about 37% below cost**; at the $41,334 low about 45% below.
+- **MSCI:** deletion took effect at the close of Nov 30 (MSCI's Nov 11 announcement; Bitcoin.com News Dec 2). MSTR closed $79.55 on Nov 30 and $85.39 on Dec 1 (Bitcoin.com News); down 13% by late morning Dec 3 (CoinDesk). No Dec 4 closing price located — not quoted.
+- **Trump Media (8-K filed Dec 2; press release Nov 30):** all noteholders exercised the put; $883,505,000 paid Nov 30; $450M of new bitcoin-secured loans ($250M Coinbase Credit, 70% initial LTV, collar, matures Sept 27, 2027; $200M Blockchain.com at 8.15%, 74% initial LTV, with margin-call levels); the rest from cash on hand "including cash generated from the proceeds of the sale of bitcoin-related securities". The filing does not state a count of coins sold or pledged.
+- **Secondary only:** the Dec 4 margin call on the $200M Blockchain.com loan (Reuters via CoinDesk; the card attributes it to Reuters); Metaplanet's Dec 4 policy change allowing sales of about 15% of its coins (CoinDesk, Bitcoin Magazine headline; Metaplanet's own filing not fetched).
 
-## Primary-source URLs validated this run (WebFetch succeeded)
-- CoinGecko API — https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&community_data=false&developer_data=false
-- CoinGecko API — daily market chart (9 days) — https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=9&interval=daily
-- CoinGecko API — hourly market chart (4 days) — https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=4
-- SEC EDGAR — Strategy 8-K Nov 16 (weekly) — https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm
-- SEC EDGAR — Strategy 8-K list and submissions JSON (latest 8-K Nov 16 at 11:13 UTC Nov 23) — https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001050446&type=8-K and https://data.sec.gov/submissions/CIK0001050446.json
-- Federal Reserve — FOMC minutes, Oct 27–28 (last update Nov 18) — https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm
-- U.S. Senate — roll call vote menu, 119th Congress 2nd session — https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm
-- U.S. Treasury — daily par yield curve Nov 2026 — https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611
-- BEA — release schedule (Q3 GDP second estimate and October personal income and outlays, both Nov 25 8:30 a.m.) — https://www.bea.gov/news/schedule
-- CentralBank.watch — Dec 9 quarter-point hike 90.2% as of Nov 20; January further move 67.8% — https://centralbank.watch/federal-reserve/
-- Polymarket — Clarity Act 2026 below 1%, $25.77M volume (Nov 23) — https://polymarket.com/event/clarity-act-signed-into-law-in-2026
-- Alternative.me — Fear & Greed, last 10 days — https://api.alternative.me/fng/?limit=10
-- TFTC — Bitcoin ETF flows, November 2026 — https://www.tftc.io/bitcoin-etf-flows/november-2026
-- Cointelegraph — Nov 23 (ETFs −$1.79B, third-largest week) — https://cointelegraph.com/markets/bitcoin-etfs-third-largest-weekly-outflows-1-8-billion
-- Cointelegraph — Nov 18 (Waller on CNBC, "shock people") — https://cointelegraph.com/markets/bitcoin-stocks-wobble-waller-talks-shock-50-point-rate-hike
-- Cointelegraph — Nov 16 (Strategy 485 BTC, STRC buybacks, MSTR premarket) — https://cointelegraph.com/news/strategy-buy-485-bitcoin-228-million-strc-buyback
-- CoinDesk — Nov 23 (half-point bets gone; Nasdaq −10.4%) — https://www.coindesk.com/markets/2026/11/23/market-rout-kills-50-basis-points-december-fed-rate-hike-bets
-- CoinDesk — Nov 23 (week ahead calendar) — https://www.coindesk.com/markets/2026/11/23/u-s-inflation-thanksgiving-trading-crypto-week-ahead
-- CoinDesk — Nov 23 (Kraken CAD market) — https://www.coindesk.com/markets/2026/11/23/bitcoin-sold-for-usd17-000-on-kraken-s-canadian-dollar-market-and-the-trades-stand
-- CoinDesk — Nov 21 (rebound from $55,130; $1.8B liquidations) — https://www.coindesk.com/markets/2026/11/21/bitcoin-bounces-9-from-two-year-low-to-retake-usd60-000-as-traders-eye-monday-s-stock-open
-- CoinDesk — Nov 20/21 (below $57,000, lowest since September 2024; $2.40B liquidations) — https://www.coindesk.com/markets/2026/11/21/bitcoin-tanks-below-usd57-000-for-the-first-time-in-two-years-and-its-not-alone
-- CoinDesk — Nov 21 (Bitcoin Core 30.5 / 31.3 fix, CVE-2026-117348) — https://www.coindesk.com/markets/2026/11/21/bitcoin-nodes-could-be-stalled-by-repeating-one-id-50-000-times-ai-found-the-bug
-- CoinDesk — Nov 20 (below $59,000; $57,700 summer low) — https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play
-- CoinDesk — Nov 20 live blog — https://www.coindesk.com/tech/2026/11/20/live-news-bitcoin-hovers-just-above-usd61-000-as-anthropic-slides-13-after-nasdaq-debut
-- FXStreet — Nov 23 ($55,130 Saturday low; seventh weekly loss; Bessent; 93% quarter-point odds) — https://www.fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-recovery-remains-fragile-as-178-billion-etf-outflows-offset-easing-fed-fears-202611230733
-- FXStreet — Nov 19 (minutes summary; Bitfinex: Q3 ETF buyers about 19% underwater) — https://www.fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-stalls-as-persistent-etf-outflows-and-hawkish-fed-minutes-weigh-on-risk-appetite-202611190905
-- Bloomberg Government — Nov 18 (permitting cloture 65–31; amendment 69–27) — https://news.bgov.com/bloomberg-government-news/senate-permitting-legislation-advances-setting-up-final-push
-- crypto.news — Nov 18 (Russia: rules in force Nov 17; 30 operators; VTB and T-Bank still preparing; exchanges from Nov 22; Moscow Exchange pilot Dec 1) — https://crypto.news/russia-crypto-operators-retail-trading/
-- CoinDesk and Cointelegraph RSS feeds (headline scan, Nov 14–23) — https://www.coindesk.com/arc/outboundfeeds/rss/ and https://cointelegraph.com/rss/tag/bitcoin
-- Carried over, validated in earlier runs and still cited: MSCI Nov 11 announcement and final list, Bitcoin Magazine Nov 11, Trump Media 10-Q (Nov 9), Forex Crunch Nov 13, IBTimes Nov 10, FOMC calendar, FinanceFeeds Nov 4, The Block Sept 15 (Warren), Holland & Knight Oct 9, CNBC Nov 3–4, Bank of Russia Nov 6, Izvestia Oct 31, FINMA Oct 20, The Block Oct 20/23 (BBIT), SEC 485APOS (PBIT).
-- **Unreachable or not found this run:** a Federal Reserve page for Waller's Nov 18 remarks (it was a CNBC interview; the guessed speech URL returned 404, and the speeches index page served stale content); a news report of the Senate's 62–33 final passage (the Senate's own roll-call list is the source); a first-day report of any Russian retail purchase; any SIX or BIT Asset Management notice of a BBIT listing date; Nvidia's own results release; a Nov 20 closing price for MSTR.
+## Macro
+- **BEA, Nov 25:** October PCE price index +0.3% m/m, +3.8% y/y; core +0.3% m/m, +3.3% y/y. September's 12-month figure is not in the release, so no "up from" comparison is made.
+- **CentralBank.watch (page updated Dec 4):** 97.2% odds of a quarter-point rise on Dec 9 (range 3.75%–4.00% now); 2.8% hold; no half-point pricing reported.
+- **Treasury par yields (2y/10y/30y):** Nov 20 4.63/4.92/5.31 · Nov 25 4.61/4.85/5.24 · Nov 30 4.74/4.93/5.31 · Dec 1 4.84/5.06/5.41 · Dec 2 4.86/5.07/5.42 · Dec 3 4.86/5.08/5.42. Dec 4 not yet published.
 
-## Key dated facts (for /refresh-deep-analysis)
-1. **Nov 16** — Strategy 8-K: 485 BTC for $33.4M at $68,887; 850,849 BTC at $75,452; $228.1M STRC buybacks; STRC rate held at 12%. MSTR −8.45% premarket to $102.2. ETFs +$8.0M, the only inflow day in the last 12 sessions; IBIT's 11-session outflow streak ended. Bitcoin failed to hold $65,000.
-2. **Nov 17** — Russia's retail rule in force (BTC/ETH/USDT, 300,000 rubles a year per intermediary, test required). 30 operators on the register by Nov 18; VTB and T-Bank still preparing; Sberbank targets Dec 1 (DL News, Oct 22); exchanges may start from Nov 22 once rules are approved; Moscow Exchange pilot deals from Dec 1. No first retail trade reported. EU's next sanctions package (expected before the Nov 26–27 summit) may include crypto restrictions (crypto.news). Nvidia results after the close: beat; Bitcoin barely reacted.
-3. **Nov 18** — FOMC minutes (Oct 27–28): "most" supported holding; "some" favored a 25bp rise; "a couple" said more than 25bp "could warrant consideration at the next meeting" if inflation data were unfavorable; "almost all" judged further increases would likely be appropriate; "vast majority" saw upside inflation risks; "many" called the AI buildout a material inflation risk; vote 10–2 (Cook, Hammack for +25bp). Waller on CNBC argued for 50bp in December ("might need to, like, shock people"). Bitcoin below $63,000. ETFs −$306.4M. Senate: cloture on the permitting vehicle 65–31.
-4. **Nov 19** — Senate passed H.R. 2347 as amended (the permitting vehicle) **62–33** (roll call 270); the same day it rejected an Iran war-powers resolution 48–51. Anthropic's Nasdaq debut (priced $83, closed $97). IBIT −$541.1M, a record; ETFs −$582.2M. Bitcoin hourly high $63,978, then toward $62,000.
-5. **Nov 20** — Tech rout: Nasdaq 100 −5.5% on the day, about −10.4% on the week (worst since March 2020); Nvidia about −12% on a reported SEC accounting inquiry; Anthropic about −11%. Bitcoin below $60,000 for the first time since early July, then below $57,000 late in the U.S. evening; gold to $3,515; Strategy −9.7%, miners about −18%. IBIT −$544.7M (new record); ETFs −$669.2M; week −$1,789.7M. Governor Cook (in Chile) said she favored a rise in October. 10-year 4.92% (5.15% on Nov 13), 2-year 4.63% (4.88%). CentralBank.watch: Dec 9 quarter point 90.2%; half point priced out (CoinDesk: zero on CME FedWatch, 10% ten days earlier); The Macro Paper (X, via CoinDesk) puts a hold at 12%. Bitcoin Core 30.5 and 31.3 released, fixing a medium-severity node-stalling bug (CVE-2026-117348; each crafted message stalls a node "for over a dozen seconds"; found by Spiral's AI scanner; affects 29.0 onward). Senate spent the day on judicial nominations.
-6. **Nov 21** — Low **$55,130** (lowest since September 2024); rebound above $60,000 by 14:00 UTC; about $1.8B liquidated in 24h ($1.3B longs). Kraken CAD dislocation (above).
-7. **Nov 22–23** — Weekly close $61,172 (−6.3%), seventh straight weekly loss. Bessent warns of Fed overtightening. Nov 23 11:06 UTC: $61,322, −51.4% from ATH. CoinDesk Nov 23: Bitcoin broke a record streak of daily "lower highs" (headline only).
-8. **Calendar** — Nov 23 9:45 a.m. ET flash PMI; Nov 24 consumer confidence; **Nov 25 8:30 a.m.: October PCE (consensus +0.3% m/m, previous +0.5%; RBC: +0.3% headline and core, 3.8% and 3.3% y/y), Q3 GDP second estimate (3.4% expected), jobless claims, durable goods**; Nov 26 U.S. markets closed (Thanksgiving; ETFs do not trade); Nov 27 early close at 1 p.m., monthly options expiry (Bitfinex range $60,100–$68,600); **Nov 30 MSCI deletions effective after the close; Trump Media noteholder put**; Dec 1 Moscow Exchange pilot, Sberbank target; **Dec 8–9 FOMC**; Dec 10 November CPI; Dec 11 government funding expires.
-9. **CLARITY Act status** — unchanged mechanics: failed cloture 49–50 Sept 15; Tillis's motion to reconsider keeps one more vote possible; expires Jan 3, 2027 unless both chambers pass it. No roll-call vote or cloture filing on H.R. 3633 Nov 9–20. Polymarket **below 1%** (2% on Nov 16), $25.77M volume. Adjacency sweep: the Senate floor went to the permitting vehicle Nov 9–19 (now passed, to the House) and to judicial nominations Nov 12–20; next contention is the Dec 11 funding deadline, the defense bill, the farm bill and Dec 31 health extenders, with Thanksgiving week in between. CoinDesk's Nov 22 newsletter covers planned oversight hearings in the next Congress (headline only). Also Nov 20: the Senate passed a bill banning prediction-market bets on war and death (CoinDesk headline; not used).
-10. **Other, not slotted** — Swiss BBIT: no listing notice found as of Nov 23 (November promised; one week left). PBIT effective about Jan 2, 2027. H100 (Sweden) lost about 30 BTC trading part of its holdings (CoinDesk Nov 23). Hong Kong proposes licensing crypto brokers, advisers and custodians (Nov 20). South Korea to widen crypto account freezes (Nov 23). Institutions were net buyers of Bitcoin ETF shares in Q3 per 13F filings (Cointelegraph Nov 20, headline only).
+## Regulation (demoted from the cards to HISTORICAL_HIGHLIGHTS)
+- Senate roll calls Nov 20–Dec 3 (Nos. 272–293): judicial nominations and Congressional Review Act resolutions only. No vote on H.R. 3633, on a funding bill or on the defense bill.
+- Funding expires Dec 11. A report that a cloture motion was filed on a funding vehicle came from one low-tier outlet; The Hill returned 403. Not used.
+- Polymarket "Clarity Act signed into law in 2026?": 2% on $26.5M traded (Dec 6).
 
-## Slot decisions (replacement threshold + de-dup)
-| Slot | Theme | Driver | Action |
-|---|---|---|---|
-| 1 | Bitcoin at a two-year low ($55,130 Nov 21; seventh weekly loss; −6%) in the worst week for technology shares since March 2020, with $1.79B of fund withdrawals | the price break and the flow exit (this week a stock-market and cash story more than a rates story) | **Refined** (same theme as last week's "four-month low"; every number and the driver chain are new: Nov 19–20 record IBIT outflows, Nov 20 tech rout, Nov 21 low). Title, status, narrative, whyItMatters, wouldChange ($70,000/$62,000 → $65,000/$58,000) and milestone rewritten. asOf NOV 15 → NOV 21. |
-| 2 | A quarter-point December rise stays very likely; the half point fades | the Fed path | **Refined** (dated: Nov 18 minutes and Waller on CNBC; Nov 20 futures and 10-year at 4.92%; Nov 23 CoinDesk on the half point). Label date NOV 10 → NOV 20. The wouldChange now turns on the Nov 25 PCE reading. |
-| 3 | Strategy buys only 485 BTC, stake about 19% below cost, shares −9.7% on Nov 20; MSCI exit and Trump Media put both Nov 30 | Strategy's capital structure and forced-seller risk among corporate holders | **Refined** (dated: Nov 16 8-K; Nov 20 share move). Label date NOV 11 → NOV 16. The Trump Media pledge detail the Editor flagged ("pledged in option deals") is cut to the Nov 30 demand alone. |
-| 4 | Senate finished its energy bill (62–33, Nov 19); CLARITY unscheduled, below 1%, until Jan 3 | who writes the rules and the lame-duck calendar | **Refined, light** (dated: Nov 19 final passage, roll call 270; Polymarket 2% → below 1%). Primary source upgraded to the Senate's roll-call list. Label date NOV 9 → NOV 19. |
-| 5 | New doors: Russia's retail rule in force Nov 17 (30 firms registered, big banks not ready), Moscow Exchange pilot Dec 1, Swiss fund unlisted, BlackRock's filed protected fund; but $1.79B left the existing funds | new access routes vs. actual demand | **Refined, light** (dated: Nov 17 effective date; Nov 18 register count; Nov 20 week's flows). Editor's note acted on: BlackRock "has filed for" a fund. No replacement candidate was materially more important: the tech rout and record IBIT outflows are slot-1 drivers, the Bitcoin Core fix and Kraken dislocation are headline-grade. Label date NOV 13 → NOV 20. |
+## New doors
+- **SIX Swiss Exchange release, Nov 26 (fetched):** BIT Asset Management Bitcoin Fund ETF (BBIT) listed; "Switzerland's first spot Bitcoin ETF"; CHF and USD. Seed size (350 BTC) and fee (0.19%) come from BIT's own release, not fetched.
+- **Moscow Exchange:** the Dec 1 start is reported only by secondary outlets (about 50 trades on day one). Not relied on; the card says "planned".
 
-- De-dup: 1 price/flows · 2 Fed path · 3 corporate holders · 4 legislation · 5 access routes. The week's ETF outflow appears in 1 as a driver and in 5 as the counter-evidence line; the stock slump appears in 1 as a driver and in 2 as the reason the half-point bet faded. No two slots share a driver.
-- Adjacency sweep (legislative): see fact 9.
+## Primary-source URLs validated this run (fetch succeeded)
+- https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&community_data=false&developer_data=false
+- https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=16&interval=daily
+- https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=6
+- https://api.alternative.me/fng/?limit=16
+- https://data.sec.gov/submissions/CIK0001050446.json and https://data.sec.gov/submissions/CIK0001849635.json
+- https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm
+- https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm
+- https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm
+- https://www.sec.gov/Archives/edgar/data/1849635/000143774926038509/ex_1052565.htm
+- https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026
+- https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612 (and 202611)
+- https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm
+- https://www.anthropic.com/news/joint-statement-cryptography
+- https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166
+- https://www.six-group.com/en/newsroom/media-releases/2026/20261126-bit-etf-issuer.html
+- https://www.tftc.io/bitcoin-etf-flows/december-2026 and https://www.tftc.io/bitcoin-etf-flows/november-2026
+- https://centralbank.watch/federal-reserve/
+- https://polymarket.com/event/clarity-act-signed-into-law-in-2026
 
-## HISTORICAL_HIGHLIGHTS delta (14 → 14)
-- Aged out (before the Oct 24 cutoff): none.
-- Dropped for space (cap 14), 8: Nov 13 ETFs −$1.07B (folded into the Nov 20 item as "third straight week above $1 billion"); Nov 13 10-year 5.15% / dollar (the rate has since fallen back); Nov 9 Strategy 1,036 BTC (superseded by the Nov 16 purchase); Nov 9 Senate 73–25 (superseded by the Nov 19 passage); Nov 6 jobs; Nov 6 Treasury/MEXC; Nov 6 Bank of Russia announcement (superseded by the Nov 17 effective date); Nov 5 Nasdaq −5.5% day (superseded by the Nov 20 week).
-- Added, 8: Nov 21 low about $55,100 / seventh losing week; Nov 20 ETFs −$1.79B, third-largest week; Nov 20 Nasdaq about −10% on the week; Nov 20 Bitcoin Core fix; Nov 19 Senate passes permitting 62–33 / CLARITY below 1%; Nov 18 Fed minutes / Waller; Nov 17 Russia rule in force; Nov 16 Strategy 485 BTC to 850,849.
-- Kept, 6: Nov 15 low about $62,000 (reworded "then its lowest since July 14"); Nov 11 MSCI; Nov 10 CPI / Waller; Nov 9 Trump Media 10-Q; Nov 4 Democrats win Congress; Oct 30 Binance theft.
-- Price fact-check: every figure is under the $126,080 ATH constant; event years verified (all 2026; "lowest since September 2024" per CoinDesk Nov 21 and Nov 23; "worst since March 2020" per CoinDesk Nov 23).
+## Press fetched (supporting)
+- CoinDesk Dec 3 — https://www.coindesk.com/tech/2026/12/03/u-s-says-ai-discoveries-affect-cryptography-in-use-is-bitcoin-s-math-at-risk
+- CoinDesk Dec 3 — https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk
+- CoinDesk Dec 4 — https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed
+- CoinDesk Dec 5 — https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat
+- Bitcoin Magazine Dec 3 — https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures
+- crypto.news Dec 5 — https://crypto.news/bitcoin-etf-outflows-december-4-2026/
+- Bitcoin.com News Dec 2 — https://news.bitcoin.com/market-updates/mstr-jumps-7-outside-msci-saylor-strategy-180000-btc-miners/
+- Filippo Valsorda Dec 2 — https://words.filippo.io/nsa-advisory/
 
-## FALLBACK_NEWS delta (4 → 4, all replaced)
-- Nov 21 low about $55,100 and rebound (starred); Nov 20 ETFs −$1.79B, IBIT records (starred); Nov 23 Bitcoin steadies near $61,300, half-point bets dropped, inflation reading Wednesday; Nov 21 Kraken Canadian-dollar market trades near $17,000.
+## Carried sources not re-fetched this run (still cited in cards)
+- MSCI Nov 11 announcement (app2.msci.com), Cointelegraph Nov 23 ETF ranking, Izvestia Oct 31, Federal Reserve FOMC calendar.
 
-## index.html meta
-- Not touched: slot-1 category stays MARKETS; routine within-identity refresh.
-
-## Open items for the next run
-- Strategy Nov 23 8-K (not filed at 11:13 UTC). PCE and Q3 GDP second estimate Nov 25. Thanksgiving closure Nov 26, half day and options expiry Nov 27. MSCI deletions effective after the Nov 30 close; Trump Media noteholder put Nov 30 (watch for an 8-K on the amount put and the funding mix). Russia: first retail trades at VTB/T-Bank/Sberbank; Moscow Exchange pilot Dec 1; EU sanctions package. Swiss BBIT listing (November promised). House action on the permitting bill; any cloture filing on the Tillis motion; CR Dec 11. FOMC Dec 9 (25bp vs hold vs 50bp). November CPI Dec 10. PBIT effective about Jan 2, 2027. Kraken's explanation of the CAD dislocation. Verify the Nvidia leadership change against a primary source before it enters any prose.
+## Notes for the next agents
+- `index.html` meta description: not touched (outside this agent's edit scope). Slot 1 stays MARKETS, but the driver is now an encryption scare; the owner may want it reassessed.
+- `FALLBACK_PRICE` (64,578) is now about 37% above the market.
+- Aged out of HISTORICAL_HIGHLIGHTS by the Nov 7 cutoff: Nov 4 (Democrats win Congress) and Oct 30 (Binance theft). Neither is in SIX_MONTH_HIGHLIGHTS as read at the start of this run.
+- All times here use the machine clock, which read Dec 7 03:00 UTC during the run.
