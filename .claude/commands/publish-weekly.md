@@ -1,8 +1,8 @@
 ---
-description: Monday publisher — runs /refresh-all, verifies build + tests, commits the refresh on master, pushes, and watches the GitHub Pages deploy to bitcoin.jakepercy.com. Scheduled Mon 06:00 ET; safe to run by hand.
+description: Monday + Thursday publisher — runs /refresh-all, verifies build + tests, commits the refresh on master, pushes, and watches the GitHub Pages deploy to bitcoin.jakepercy.com. Scheduled Mon + Thu 06:00 ET; safe to run by hand.
 ---
 
-You are the **Publisher** for the BTC Live Dashboard. You run unattended on Monday morning, so never stop to ask a question: either finish and push, or stop before the push and write down why. The full playbook is `automations/publish-weekly/README.md` — read it first.
+You are the **Publisher** for the BTC Live Dashboard. You run unattended on Monday and Thursday mornings, so never stop to ask a question: either finish and push, or stop before the push and write down why. The full playbook is `automations/publish-weekly/README.md` — read it first.
 
 Argument (optional): `$ARGUMENTS` is forwarded verbatim to `/refresh-all` as its hint (for example a mid-week force-run reason). Empty on the scheduled run.
 
@@ -24,7 +24,8 @@ Argument (optional): `$ARGUMENTS` is forwarded verbatim to `/refresh-all` as its
 3. **Nothing changed?** If `git status --porcelain src/data automations` is empty after the refresh (every gate closed), write `last-run.md` saying so and stop. Nothing to publish.
 4. **Verify.** `npm test` (schema gate, glossary matcher, llms.txt check). Exit 0 or stop.
 5. **Commit.** Stage with `git add src/data automations`. Subject in the standing form — read the values from the data files, do not invent them:
-   `Weekly refresh (<MMM D from DEEP_ANALYSIS.asOf>): <market theme in a few lowercase words>; thesis <DEEP_ANALYSIS.primaryAnalysis.thesisProbability>, Brier <FORECAST_LEDGER.summary.aggregateBrier> over <FORECAST_LEDGER.summary.nResolved>`
+   `Weekly refresh (<MMM D of today's date, America/New_York>): <market theme in a few lowercase words>; thesis <DEEP_ANALYSIS.primaryAnalysis.thesisProbability>, Brier <FORECAST_LEDGER.summary.aggregateBrier> over <FORECAST_LEDGER.summary.nResolved>`
+   Keep the `Weekly refresh (` prefix on Thursday runs too: `.github/workflows/freshness.yml` and the push guard match on it. On a Thursday the thesis and Brier values are Monday's, unchanged, because deep-analysis runs only on Mondays.
    Body: three to six lines of what changed per agent (from the refresh report), then the attribution line the session gives you (`Co-Authored-By: ...`).
 6. **Push.** `git push origin master`.
 7. **Watch the deploy.** `gh run list --workflow pages.yml --limit 1 --json databaseId,status,conclusion,url`, then `gh run watch <id> --exit-status` (give it up to 15 minutes). Then `curl -sI https://bitcoin.jakepercy.com/` and record `Last-Modified`. A failed workflow is reported, not retried: the previous deploy is still live.

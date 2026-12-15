@@ -22,12 +22,12 @@ Using `run-manifest.json`, compute days since each agent last ran. Spawn only ag
 | Agent | Threshold | Cadence |
 |---|---|---|
 | `fallbacks` | 30 days | Monthly (last-resort constants) |
-| `adoption` | 6 days | Weekly, Monday anchor |
-| `market-news` | 6 days | Weekly, Monday anchor |
+| `adoption` | 2.5 days | Twice weekly, Monday + Thursday |
+| `market-news` | 2.5 days | Twice weekly, Monday + Thursday |
 | `headlines-archive` | 25 days | Monthly (curated archive only) |
 | `deep-analysis` | 6 days | Weekly, Monday anchor (chains after market-news) |
 
-The editorial cadence is **Monday morning weekly** for adoption, market-news, and deep-analysis. The threshold is set to 6 days (not 7) so Monday-to-Monday always opens the gate even if the prior run started slightly later in the morning. Each agent's playbook also has its own **significance gate** that decides whether the polled work actually produces an edit — at weekly cadence the gate will rarely close, but it stays in place as a safety net (esp. for mid-week force-runs).
+The editorial cadence is **Monday and Thursday mornings** for adoption and market-news, and **Monday morning weekly** for deep-analysis (changed 2026-12-15; before that all three were Monday-only). The thresholds sit below the real gaps so a run that starts a little earlier than the last one still opens the gate: 2.5 days against the 3-day Monday-to-Thursday gap (the manifest is stamped near the end of a run, so the next run sees slightly under 3 days), and 6 days against Monday-to-Monday. On a Thursday, deep-analysis is not due, so the thesis, forecast ledger and Brier score are left as Monday wrote them. Each agent's playbook also has its own **significance gate** that decides whether the polled work actually produces an edit — at weekly cadence the gate will rarely close, but it stays in place as a safety net (esp. for mid-week force-runs).
 
 For genuinely major mid-week news, **force-run** with `/refresh-all <hint>` (e.g. `/refresh-all SEC approved BTC options ETF`). The concrete trigger list lives in `automations/refresh-all/README.md` § "Mid-week force-run triggers".
 

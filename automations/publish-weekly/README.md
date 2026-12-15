@@ -1,6 +1,6 @@
 # publish-weekly
 
-Slash command: `/publish-weekly`. Scheduled: **every Monday 06:00 America/New_York** as a Claude desktop scheduled task (`btc-publish-weekly`), which runs this command in the project folder `C:\Users\jpercy\Projects\btc-live-dashboard`.
+Slash command: `/publish-weekly`. Scheduled: **every Monday and Thursday 06:00 America/New_York** (Thursday added 2026-12-15; a Thursday run refreshes market-news and adoption only, deep-analysis stays Monday-only) as a Claude desktop scheduled task (`btc-publish-weekly`), which runs this command in the project folder `C:\Users\jpercy\Projects\btc-live-dashboard`.
 
 The Publisher turns the weekly refresh into a live page with nobody at the keyboard: run `/refresh-all`, verify, commit on `master`, push. `.github/workflows/pages.yml` then builds, tests and publishes `dist/` to bitcoin.jakepercy.com. The push *is* the deploy.
 

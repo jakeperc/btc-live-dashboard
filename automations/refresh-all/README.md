@@ -50,11 +50,11 @@ All hard-scope rules from every sub-command apply. Specifically:
 
 If `$ARGUMENTS` is non-empty, forward the hint to **all** sub-workflows. Each sub-command interprets it according to its own playbook (e.g., `"MSTR filed an 8-K"` → routed by `/refresh-adoption` to `COMPANY_HOLDINGS`; routed by `/refresh-market-news` to evaluate the slot ranking).
 
-**Force-runs do not bump the manifest.** Any agent that ran only because `$ARGUMENTS` overrode its cadence gate keeps its prior timestamp (see the slash-command's Step 5). This preserves the Monday-morning weekly cadence regardless of how many mid-week force-runs are triggered.
+**Force-runs do not bump the manifest.** Any agent that ran only because `$ARGUMENTS` overrode its cadence gate keeps its prior timestamp (see the slash-command's Step 5). This preserves the Monday + Thursday cadence regardless of how many mid-week force-runs are triggered.
 
 ## Mid-week force-run triggers
 
-The default cadence is Monday-morning weekly for adoption, market-news, and deep-analysis. Between Mondays, only force-run for events that meet the bar below. Each trigger is **binary and primary-source-verifiable** — you can answer yes/no without judgment. The significance gates in each sub-playbook still apply and may close on a force-run that turns out to be a re-blog of an already-captured story — that's correct behavior.
+The default cadence is Monday and Thursday mornings for adoption and market-news, and Monday-morning weekly for deep-analysis. Between scheduled runs, only force-run for events that meet the bar below. Each trigger is **binary and primary-source-verifiable** — you can answer yes/no without judgment. The significance gates in each sub-playbook still apply and may close on a force-run that turns out to be a re-blog of an already-captured story — that's correct behavior.
 
 ### Regulatory / legislative
 - SEC approves or denies a new BTC product class (options, in-kind creates, new spot ETF issuer, sBTC/wBTC vehicle).
