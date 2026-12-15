@@ -22,7 +22,7 @@ src/
   tabs/                    one component per tab: Dashboard, Thesis, Strategy, Headlines, Adoption, Analysis
   components/              shared.jsx (cards, Term glossary popover, StaleNotice, …) and
                            DashboardCharts.jsx (the two Dashboard charts, their own lazy chunk)
-  hooks/                   useBitcoinData (prices, mempool), useBitcoinNews (RSS via rss2json), ui
+  hooks/                   useBitcoinData (prices, mempool), useBitcoinNews (RSS via rss2json; failed feeds filled from news-snapshot.json, saved every 3 h by pages.yml via scripts/snapshot-news.mjs), ui
   lib/                     constants (API URLs, TABS), routes (hash scheme), format, market-math,
                            glossary-match, lazy-named (code-splitting helper)
   data/                    the content — the only directory the refresh automations edit
