@@ -11,10 +11,12 @@
     "check:plain": "node scripts/check-plain.mjs",
     "test:glossary": "node scripts/test-glossary-match.mjs",
     "test:math": "node scripts/test-market-math.mjs",
+    "test:news": "node scripts/test-news-snapshot.mjs",
+    "snapshot:news": "node scripts/snapshot-news.mjs dist/news-snapshot.json",
     "build:single": "node scripts/build.mjs --single",
     "check:schema": "node scripts/check-schema.mjs",
     "check:llms": "node scripts/render-llms.mjs --verify",
-    "test": "node scripts/check-schema.mjs && node scripts/test-glossary-match.mjs && node scripts/test-market-math.mjs && node scripts/render-llms.mjs --verify"
+    "test": "node scripts/check-schema.mjs && node scripts/test-glossary-match.mjs && node scripts/test-market-math.mjs && node scripts/test-news-snapshot.mjs && node scripts/render-llms.mjs --verify"
   },
   "dependencies": {
     "react": "^18.3.1",

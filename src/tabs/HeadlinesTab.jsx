@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FALLBACK_NEWS } from "../data/market-news.js";
 import { HISTORICAL_HIGHLIGHTS, SIX_MONTH_HIGHLIGHTS } from "../data/headlines.js";
 import { TAG_COLORS, TAG_FALLBACK } from "../lib/format.js";
+import { formatAge } from "../lib/news-snapshot.js";
 import { Reveal } from "../hooks/ui.jsx";
 import { Skeleton, ErrorBanner } from "../components/shared.jsx";
 
@@ -144,11 +145,19 @@ export const HeadlinesTab = ({ news }) => {
   const historicalFiltered = filter === "ALL" ? importantHistorical : importantHistorical.filter(n => n.tag === filter);
   const sixMonthFiltered = filter === "ALL" ? sixMonth : sixMonth.filter(n => n.tag === filter);
 
+  // Where the latest headlines came from, said plainly: rss2json live, the
+  // copy the site saves every 3 hours (with its age), or the curated list.
+  const counts = `top ${latest.length} latest + ${importantHistorical.length} past 4 weeks + ${sixMonth.length} past 6 months`;
+  const savedAge = news.savedAt ? formatAge(Date.now() - news.savedAt) : "";
   const subtitle = news.loading
     ? "Loading latest…"
     : news.error
     ? "Live news unavailable — showing curated headlines"
-    : `Live from Cointelegraph, CoinDesk, Bitcoin Magazine • top ${latest.length} latest + ${importantHistorical.length} past 4 weeks + ${sixMonth.length} past 6 months`;
+    : news.mode === "snapshot"
+    ? `Live feed unavailable — headlines from Cointelegraph, CoinDesk, Bitcoin Magazine as saved ${savedAge} ago • ${counts}`
+    : news.mode === "mixed"
+    ? `Live from Cointelegraph, CoinDesk, Bitcoin Magazine (${news.savedSources.join(", ")} as saved ${savedAge} ago) • ${counts}`
+    : `Live from Cointelegraph, CoinDesk, Bitcoin Magazine • ${counts}`;
 
   return (
     <div>
