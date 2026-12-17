@@ -44,20 +44,20 @@ export const YARDSTICKS = [
   {
     key: "strategy-holdings",
     label: "Strategy's bitcoin holdings",
-    value: 850849,
+    value: 853500,
     unit: "BTC",
     plain: "Strategy alone holds about 850,000 coins",
-    asOf: "2026-11-16",
-    source: "https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm", // 8-K filed Nov 16: holdings as of Nov 15 (850,849 BTC)
+    asOf: "2026-12-13",
+    source: "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm", // 8-K filed Dec 14: BTC Update table, aggregate holdings as of Dec 13 (853,500 BTC)
   },
   {
     key: "us-m2",
     label: "US money supply (M2)",
-    value: 23300000000000,
+    value: 23500000000000,
     unit: "USD",
-    plain: "about $23.3 trillion of US dollars in the broad money supply",
-    asOf: "2026-09-22",
-    source: "https://www.federalreserve.gov/releases/h6/current/default.htm", // H.6 release, Sept 22 2026: seasonally adjusted M2 for Aug 2026 = $23,342.8B
+    plain: "about $23.5 trillion of US dollars in the broad money supply",
+    asOf: "2026-11-24",
+    source: "https://www.federalreserve.gov/releases/h6/current/default.htm", // H.6 release, Nov 24 2026: seasonally adjusted M2 for Oct 2026 = $23,532.8B
   },
   // TODO(/refresh-fallbacks): add on a later run, each with a primary source that is reachable —
   //   avg-weekly-etf-flow   (trailing 12-week mean net flow, Farside Investors)

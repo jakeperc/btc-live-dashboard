@@ -1,11 +1,11 @@
 {
-  "last-run": "2026-12-14T12:00:42Z",
+  "last-run": "2026-12-17T11:20:07Z",
   "agents": {
-    "fallbacks": "2026-11-16T12:26:43Z",
-    "adoption": "2026-12-14T12:00:42Z",
-    "market-news": "2026-12-14T12:00:42Z",
+    "fallbacks": "2026-12-17T11:20:07Z",
+    "adoption": "2026-12-17T11:20:07Z",
+    "market-news": "2026-12-17T11:20:07Z",
     "headlines-archive": "2026-12-14T12:00:42Z",
     "deep-analysis": "2026-12-14T12:00:42Z",
-    "plain-language": "2026-12-14T12:00:42Z"
+    "plain-language": "2026-12-17T11:20:07Z"
   }
 }

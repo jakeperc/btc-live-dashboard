@@ -1,45 +1,46 @@
 # publish-weekly — last run
 
-**2026-12-07 (Mon) 12:05 UTC / 07:05 ET — scheduled run (`btc-publish-weekly`, started about 06:08 ET). Published.**
+**2026-12-14 (Mon) 12:02 UTC / 07:02 ET — scheduled run (`btc-publish-weekly`, started about 06:08 ET). Published.**
 
-- Pushed: **yes** — commit `65f671e` on `master`, `Weekly refresh (Dec 7): bitcoin falls to its lowest since early 2024 after a u.s. encryption warning; thesis 0.55, Brier 0.19 over 63`.
-- Deploy: pages.yml run 47816207555 — https://github.com/jakeperc/btc-live-dashboard/actions/runs/47816207555 — **success**.
-- Site: `HTTP 200`, `Last-Modified: Mon, 07 Dec 2026 12:04:36 GMT`. The served `llms.txt` reads "data as of 2026-12-07", thesis 55%, 63 forecasts scored, Brier 0.19.
+- Pushed: **yes** — commit `4ad62eb` on `master`, `Weekly refresh (Dec 14): bitcoin steadies near $47,000, ending nine losing weeks; thesis 0.45, Brier 0.19 over 68`.
+- Deploy: pages.yml run 49281359187 — https://github.com/jakeperc/btc-live-dashboard/actions/runs/49281359187 — **success**.
+- Site: `HTTP 200`, `Last-Modified: Mon, 14 Dec 2026 12:01:29 GMT`.
 - Gates:
-  - preflight clean (`master` at 8db8dd8, level with origin; only last week's record modified)
-  - `npm run build` exit 0 (build stamp 2026-12-07T12:03:27Z; no `llms:` warnings)
+  - preflight clean (`master` at 65f671e, level with origin; only last week's record modified)
+  - `npm run build` exit 0 (build stamp 2026-12-14T12:00:37Z; no `llms:` warnings in the build tail)
   - `npm test` exit 0 (schema clean on 10 modules; 32 + 17 passed; check:llms clean)
-  - `check:plain -- --verify` exit 1 (structural 0, hard 0, soft 22; 85 cards, no numeric drift)
+  - `check:plain -- --verify` exit 1 (structural 0, hard 0, soft 21; 90 cards, no numeric drift)
 
 ## Refresh report
 | agent | run type | result |
 |---|---|---|
-| fallbacks | skipped (20.9 d of 30) | — |
-| adoption | skipped (ran by hand Dec 7 03:12 UTC) | — |
-| market-news | skipped (ran by hand Dec 7 03:12 UTC) | `last-run-artifacts.md` was 8 hours old; deep-analysis read it |
-| headlines-archive | skipped (18.3 d of 25) | — |
-| deep-analysis | cadence (covers Nov 23 – Dec 7; pinned `claude-fable-5-1`) | Gate opened. New thesis "a scare, not a break; the sellers are now Bitcoin's own" at **0.55** (was 0.85), horizon Jan 29, 2027, four conditions that would prove it wrong. Regime: contagion. Six new watch rows: Fed raises Dec 9 (0.95), fund flows positive week ending Dec 11 (0.15), Strategy purchase in the Dec 7 or Dec 14 filing (0.70), a top-ten holder files a coin sale by Jan 29 (0.70), Friday close above $60,000 by Jan 29 (0.25), developers publish signature drafts by Jan 31 (0.65). Contrarian take 0.25 (borrowed bets wiped out, price back above $60,000). |
-| forecast-ledger | with deep-analysis | Four rows scored: fund flows positive week ending Nov 27 at 0.20, did not happen (0.04); Strategy purchase at 0.70, happened (0.09); Friday close under $55,000 at 0.40, happened Dec 4 at $45,365 (0.36); BBIT lists on SIX at 0.70, happened (0.09). **63 resolved, aggregate 0.19, last-20 0.17**, 15 open. |
-| analyst memory | with deep-analysis | 14 files updated; archived `themes/clarity-act.md`, `themes/us-crypto-policy.md`, `actors/msci.md`; restored `themes/protocol-security.md`. 299,495 → 262,693 bytes (cap 300,000). `editorial-lessons.md` untouched. |
-| plain-language | event | Two passes, about 15 distinct fields and 255 words in `deep-analysis.js` (plus two category lines in `forecast-ledger.js`). Did not read the memory directory or the artifacts file. |
+| fallbacks | skipped (27.9 d of 30) | — |
+| adoption | cadence (Sonnet 5.5) | `COMPANY_HOLDINGS`: one row. Strategy 850,849 → 853,000 BTC (8-K filed Dec 7, week to Dec 6; 500 BTC bought, no sales); status line refreshed. 90 rows, order unchanged. `COUNTRY_HOLDINGS`, `ADOPTION_INDEX_TOP20`, `ADOPTION_DATA` not due. |
+| market-news | cadence (Fable) | All five themes kept and refined, none replaced. 1: Bitcoin steadies near $47,000 and ends a nine-week losing run (weekly close $47,577, up 2.5%). 2: report says the encryption weakness needs no quantum computer; developers post a first design. 3: Strategy buys 500 coins and reports no sales. 4: Fed raises a quarter point to 4%–4.25% and pencils in two more rises for 2027. 5: $570.8M returns to U.S. Bitcoin funds after six weeks of withdrawals. `HISTORICAL_HIGHLIGHTS` 14 → 14 (8 added, 8 removed to hold the cap). `FALLBACK_NEWS` all 4 replaced. |
+| headlines-archive | cadence (Sonnet 5.5) | `SIX_MONTH_HIGHLIGHTS` exactly 10, window Jun 14 – Nov 16. Eight kept and re-verified; the Oct 29 Strategy item corrected against its 8-K (first sale was 1,395 BTC in Q2, so the "32 coins on June 1" clause was removed); the Jun 12 SpaceX item dropped (outside the window); the Oct 28 Fed hold (10–2) added. No price claim above `FALLBACK_ATH`. |
+| deep-analysis | cadence (pinned `claude-fable-5-1`) | Gate opened. Thesis "Scare, Not Break; the Sellers Are Now Bitcoin's Own" **0.55 → 0.45** after the first positive fund-flow week in seven. Regime: reinforcing. Watch list (6): fund flows positive week ending Dec 18 (0.40); Strategy purchase in the Dec 14 or Dec 21 filing (0.85); a top-ten holder files a coin sale by Jan 29 (0.70); Friday close above $60,000 by Jan 29 (0.35, was 0.25); developers' draft proposals by Jan 31 (0.65); new: Fed raises on Jan 27 (0.85). New contrarian take at 0.30 (the calm is a pause; a Friday close below $41,000 by Jan 29). |
+| forecast-ledger | with deep-analysis | Five rows scored: Fed raises Dec 9 at 0.95, happened (0.0025); a half-point rise at 0.05, did not happen (0.0025); fund flows positive week ending Dec 11 at 0.15, happened (0.7225, ties the ledger's worst); Strategy purchase at 0.70, happened (0.09); Strategy coin sale by Dec 7 at 0.35, did not happen (0.1225). **68 resolved, aggregate 0.19, last-20 0.17**, 14 open. |
+| analyst memory | with deep-analysis | 20 files updated, none archived. 262,693 → 292,037 bytes (cap 300,000). `editorial-lessons.md` untouched. |
+| plain-language | event (pinned `claude-opus-5-5`) | Two passes, 21 fields and about 225 words (18 in `deep-analysis.js`, 3 in `forecast-ledger.js`). `market-news.js`, `adoption.js` and `headlines.js` left as written. Reported that it did not read the memory directory or the artifacts file. No glossary additions (proposals only, in `drafter-notes.md`). |
+
+Manifest: adoption, market-news, headlines-archive, deep-analysis and plain-language set to 2026-12-14T12:00:42Z; fallbacks kept at Nov 16. `index.html` meta not touched.
 
 ### Readability
-- Cold-read test (context-free reader): the main card and the contrarian card passed. Cross-currents 1 and 2 failed "what would change the author's mind" (not stated); cross-current 3 was partial. All three went back to the Editor once and now carry a "What would change this read" sentence. The reader also misread "Metaplanet's 6,600 coins" as its whole holding and could not reconcile 23% with the Monday price; both reworded. The cold-read was not re-run after the fixes.
+- Cold-read test (context-free reader): 14 of 16 cards matched the Editor's intended answers. Two failed and went back to the Editor once: the Strategy watch row ("buyer of last resort" never explained) and the contrarian take (gave a confirming test but not what would change the author's mind). Both were reworded. The cold-read was not re-run after the fixes.
 - Substantive cuts by the Editor:
-  - The buy/sell direction on the $349 million spot figure (the source gives no direction).
-  - "then an October hold we called likely" from the ledger's macro line.
-  - "Friday's $4.5 billion of force-closed bets was the same loop at higher speed" from cross-current 2 (to make room; the figure stays in the main body).
-  - A cross-current title that stated the 95% Fed forecast as fact now says "very likely".
-- Edit volume (Nov 16 → Nov 23 → Dec 6 → Dec 7): 480 → 160 → 30 → 255 words. Dec 6 had no deep-analysis prose, so it is not a like-for-like low; against Nov 23, the last run with deep-analysis, volume rose. About half of this week's came from the cold-read return pass.
+  - "This week added seriousness without size." from cross-current 3.
+  - "and said it may need no quantum computer" from the contrarian take (to stay under 150 words; the point remains in the main body and cross-current 3).
+  - "to catch it" from the contrarian take.
+- Edit volume (Nov 23 → Dec 6 → Dec 7 → Dec 14): 160 → 30 → 255 → 225 words. It has not fallen across the last runs that carried deep-analysis prose. Most of it is analysis jargon in cross-currents and watch-row signals, so the deep-analysis writer prompt is the place to fix it, not the Editor.
 
 ## For the owner
-- **One forecast was left unscored by choice.** The Oct 16 row "mNAV.com headline under 1.0× by Nov 30" (0.35) is recorded as no-resolution because the site was rebuilt and shows no history. The analyst's own reconstruction (about 0.94×) would have made it a hit costing 0.42, so leaving it out flatters the aggregate by about 0.004. The choice is logged in `calibration.md`. Decide whether it should be scored.
-- **Strategy's Dec 7 filing was not on EDGAR at about 12:25 UTC.** The page says the filing "due today will show whether it kept buying". The "Strategy sale by Dec 7" row (0.35, memory-only) scores on that filing next run.
-- **Headline says "two-year low"; the body says "lowest since early 2024"**, which is nearly three years. Same looseness as last week's commit subject. The headline is the writer's field; it is in `drafter-notes.md`.
-- **Metaplanet "up to 15%"** appears in two places; the company's notice says "approximately 15%" and that the amount may vary.
-- **"Trump Media a few thousand"** in the contrarian card now reads as coins it could sell; not confirmed against a source.
-- **Secondary-only facts, presented as such:** the NSA advisory (nsa.gov refuses automated fetches; the Dec 2 joint statement itself was read from the whitehouse.gov PDF), Trump Media's margin call (Reuters via CoinDesk), Strategy's $64.40 close (The Block), gold and dollar levels (FXStreet), "record month" and "second-largest week" (derived).
-- The Analysis tab is back in step with the Dashboard. Adoption's Strategy count is still 850,849 (under the 1% gate) while the Analysis tab uses 852,500 from the Nov 30 filing.
-- Glossary candidates from the Editor: futures, spot market, collateral / margin call, payrolls, Nasdaq, quarter-point. Acronyms seen without a glossary entry: IBIT, NIST, BBIT.
-- `/consolidate-deep-analysis` is due about late December.
-- `fallbacks` comes due Dec 16; next Monday (Dec 14) it will still be skipped at 28 days.
+- **Memory is 8 KB from its cap.** The analyst memory is 292,037 of 300,000 bytes. The next-run briefing tells the analyst to condense before writing; a `/consolidate-deep-analysis` run before next Monday would be safer.
+- **Conflicting counts in rendered text.** The Strategy watch row says its buying was under-rated "fourteen times in sixteen"; the ledger's corporate line says "fourteen of seventeen". Neither the Editor nor the Publisher may change a figure. It is in `drafter-notes.md`.
+- **Adoption edited below its 1% gate.** Strategy's 0.25% change was written anyway so the count matches the Dec 7 8-K across tabs. `YARDSTICKS` in `fallbacks.js` still holds the Nov 15 figure (850,849, shown as "about 850,000 coins"); fallbacks is due next Monday.
+- **Strategy's Dec 14 filing was not on EDGAR at about 11:40 UTC.** The purchase row (0.85) scores on it next run.
+- **Aggregator figures not applied.** bitcointreasuries.net lists Strive at 44,210 BTC (stored 43,452) and Twenty One Capital at 44,035 (stored 43,514); no primary filing was found. If both are right the two rows swap order.
+- **Weakly sourced archive figure.** The Oct 29 Binance item says about $3B frozen; the better sources say about $2.5B. Not edited this run.
+- **Secondary sourcing.** The Dec 7 New York Times encryption report could not be fetched; the card cites it through The Block and Decrypt and says so. The stopgap bill's March 19 date is from press; the signing was not confirmed.
+- **No odds key.** The cold-read reader noted that watch-row probabilities and "coin flip, leaning no" appear without a stated scale. That needs a line from a writer or the page, not the Editor.
+- **Glossary proposals pending** (need sourced URLs): IBIT, NIST, ASIC, OCC, FTX, IOU, BIP, plus last week's list.
+- **Model note.** The orchestrator spawned market-news with `model: fable`, which in this session resolves to the session's Fable model, not necessarily the Fable 5.1 named in the playbook.

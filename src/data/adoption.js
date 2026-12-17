@@ -66,10 +66,10 @@ export const COUNTRY_HOLDINGS = [
 ];
 
 export const COMPANY_HOLDINGS = [
-  { company: "Strategy",          ticker: "MSTR", country: "🇺🇸", btc: 853000, method: "Treasury reserve (funded by stock and debt sales)", status: "Still buying — added 500 BTC in the week to December 6" },
-  { company: "Metaplanet",        ticker: "3350", country: "🇯🇵", btc: 44000,  method: "Treasury — equity / bond financed",            status: "Second-largest corporate holder — added a net 1,000 BTC in July–September" },
-  { company: "Twenty One Capital", ticker: "XXI", country: "🇺🇸", btc: 43514,  method: "Bitcoin-only treasury (Tether / SoftBank / Bitfinex)", status: "Cantor-backed Bitcoin holding company" },
-  { company: "Strive",            ticker: "ASST", country: "🇺🇸", btc: 43452,  method: "Treasury (Asset Entities merger)",             status: "Held 43,452 BTC on Nov 29 — fourth-largest, still buying in small lots" },
+  { company: "Strategy",          ticker: "MSTR", country: "🇺🇸", btc: 853500, method: "Treasury reserve (funded by stock and debt sales)", status: "Still buying — added 500 BTC in the week to December 13" },
+  { company: "Strive",            ticker: "ASST", country: "🇺🇸", btc: 44310,  method: "Treasury (Asset Entities merger)",             status: "Held 44,310 BTC on Dec 11 — second-largest, still buying" },
+  { company: "Twenty One Capital", ticker: "XXI", country: "🇺🇸", btc: 44035,  method: "Bitcoin-only treasury (Tether / SoftBank / Bitfinex)", status: "Held about 44,035 BTC on Dec 4 — buying with cash on hand" },
+  { company: "Metaplanet",        ticker: "3350", country: "🇯🇵", btc: 44000,  method: "Treasury — equity / bond financed",            status: "Fourth-largest corporate holder — added a net 1,000 BTC in July–September" },
   { company: "MARA Holdings",     ticker: "MARA", country: "🇺🇸", btc: 34012,  method: "Self-mined + open-market purchases",            status: "Sold about 27,000 BTC in 2026 — pivoting toward AI infrastructure" },
   { company: "Bitcoin Standard Treasury", ticker: "BSTR", country: "🇺🇸", btc: 30021, method: "Bitcoin-only treasury company",   status: "Active accumulation" },
   { company: "Bullish",          ticker: "BLSH", country: "🇺🇸", btc: 24300,  method: "Exchange treasury (post-IPO)",                 status: "Active treasury" },

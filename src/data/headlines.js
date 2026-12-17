@@ -7,20 +7,20 @@
 //   Older than the 4-week cutoff so they don't overlap HISTORICAL_HIGHLIGHTS.
 
 export const HISTORICAL_HIGHLIGHTS = [
+  { date: "Dec 16", title: "Bitcoin dips to about $42,500, giving back last week's gain, then recovers to about $45,600 a day later; the December 5 low of about $41,300 holds", source: "CoinGecko", tag: "MARKETS", important: true },
+  { date: "Dec 16", title: "Investors withdraw about $826 million from U.S. Bitcoin funds in three days, more than the $571 million that returned the week before after six weeks of withdrawals", source: "Farside Investors", tag: "ETFs", important: true },
+  { date: "Dec 16", title: "A paper written mostly by artificial intelligence claims a new way to attack the math behind Bitcoin's signatures; its author and Bitcoin developers say it is too slow to be a practical threat", source: "Bitcoin Magazine", tag: "PROTOCOL", important: true },
+  { date: "Dec 14", title: "Strategy reports buying another 500 Bitcoin at about $47,590 each and selling none; it holds 853,500 at an average cost of $75,392", source: "SEC EDGAR", tag: "CORPORATE", important: true },
   { date: "Dec 13", title: "Bitcoin ends the week about 2.5% higher near $47,600, its first weekly gain after nine losses in a row; it is still about 63% below its October 2025 record", source: "CoinGecko", tag: "MARKETS", important: true },
-  { date: "Dec 11", title: "U.S. Bitcoin funds take in about $571 million in a week, the first week of money returning after six weeks of withdrawals that removed about $7.8 billion", source: "Farside Investors", tag: "ETFs", important: true },
   { date: "Dec 11", title: "The Senate passes a temporary funding bill 82 to 14, avoiding a U.S. government shutdown and extending funding to March 19; no vote on the crypto rules bill is scheduled", source: "U.S. Senate", tag: "REGULATION", important: true },
   { date: "Dec 9", title: "The Federal Reserve raises its interest rate a quarter point to a range of 4% to 4.25% and forecasts two more rises in 2027; a day later November consumer prices show a 3.7% yearly rise", source: "Federal Reserve", tag: "FED", important: true },
-  { date: "Dec 8", title: "Google researchers estimate that 13 linked quantum computers of a kind not yet built could work out a Bitcoin key in about 21 seconds; an industry group calls it theory, not an immediate threat", source: "arXiv", tag: "PROTOCOL", important: true },
   { date: "Dec 7", title: "The New York Times reports that Anthropic and OpenAI found a 'serious mathematical attack' on elliptic curves, the math behind Bitcoin's signatures; how bad it is and which curves it affects are not known", source: "The Block", tag: "PROTOCOL", important: true },
   { date: "Dec 7", title: "Ten Bitcoin developers post a first design for a new kind of address locked with different math, ahead of the fuller drafts they promised for the end of January", source: "Delving Bitcoin", tag: "PROTOCOL", important: true },
-  { date: "Dec 7", title: "Strategy reports buying 500 Bitcoin at about $48,270 each during the fall and selling none; it holds 853,000 at an average cost of $75,409", source: "SEC EDGAR", tag: "CORPORATE", important: true },
   { date: "Dec 5", title: "Bitcoin falls to about $41,300, its lowest since early 2024, after a U.S. encryption warning; it ends a ninth losing week in a row about 23% lower and 63% below its record", source: "CoinDesk", tag: "MARKETS", important: true },
   { date: "Dec 5", title: "Anthropic and OpenAI, two artificial-intelligence companies, say the encryption weaknesses they reported to the U.S. government 'aren't an immediate threat to the public'", source: "Anthropic", tag: "PROTOCOL", important: true },
   { date: "Dec 4", title: "U.S. Bitcoin funds lose $1.8 billion in a week, the second-largest weekly withdrawal on record, after a record $6.2 billion left in November", source: "Farside Investors", tag: "ETFs", important: true },
   { date: "Dec 4", title: "Trump Media is reported to face a demand for more collateral on a $200 million loan secured by its Bitcoin; Japan's Metaplanet says it may sell about 15% of its coins", source: "CoinDesk", tag: "CORPORATE", important: true },
   { date: "Dec 2", title: "The National Security Agency urges government networks to move faster to newer encryption after artificial-intelligence companies report discoveries; it names neither Bitcoin nor the affected math", source: "CoinDesk", tag: "PROTOCOL", important: true },
-  { date: "Nov 30", title: "Strategy buys 1,195 Bitcoin for $71.5 million, lifting holdings to 852,500 at an average cost of $75,424; MSCI, whose stock lists many funds copy, drops its shares the same day", source: "SEC EDGAR", tag: "CORPORATE", important: true },
 ];
 
 export const SIX_MONTH_HIGHLIGHTS = [
