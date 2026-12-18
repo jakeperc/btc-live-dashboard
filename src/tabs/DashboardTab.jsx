@@ -21,6 +21,14 @@ import { buildMatcher, linkCard } from "../lib/glossary-match.js";
 // price poll — a render-time first-occurrence Set would drop every link on the
 // first re-render after mount.
 const GLOSSARY_MATCHER = buildMatcher(GLOSSARY);
+// "GitHub, Bitcoin Magazine, Cointelegraph +9 more": the distinct outlets
+// (the label text before " — "), first three by appearance.
+const sourceOutletSummary = (sources) => {
+  const outlets = [...new Set(sources.map((src) => String(src.label).split(/\s[—–-]\s/)[0].trim()).filter(Boolean))];
+  const shown = outlets.slice(0, 3).join(", ");
+  return outlets.length > 3 ? `${shown} +${outlets.length - 3} more` : shown;
+};
+
 const CURATED_SEGMENTS = CURATED_MARKET_UPDATES.map(
   (u) => linkCard([u.detail ?? ""], GLOSSARY_MATCHER, 5).segments[0]
 );
@@ -362,23 +370,34 @@ export const DashboardTab = ({ btc, setActiveTab }) => {
                       </div>
                     )}
                   </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                    {update.sources.map((source) => (
-                      <a
-                        key={source.url}
-                        href={source.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          color: "var(--text-tertiary)", textDecoration: "none", fontSize: "var(--fs-xs)",
-                          fontFamily: "var(--font-mono)", border: "1px solid var(--border-subtle)",
-                          borderRadius: "var(--radius-sm)", padding: "4px 8px", background: "var(--bg-base)",
-                        }}
-                      >
-                        {source.label}
-                      </a>
-                    ))}
-                  </div>
+                  {/* Sources sit behind a disclosure: up to 14 evidence notes per card
+                      made the expanded section several screens tall. Closed by default;
+                      the summary line names the outlets so the evidence stays visible. */}
+                  <details className="update-sources">
+                    <summary>
+                      <span className="update-sources-caret" aria-hidden="true">▸</span>
+                      <span style={{ flexShrink: 0 }}>{update.sources.length} source{update.sources.length === 1 ? "" : "s"}</span>
+                      <span className="update-sources-outlets">{sourceOutletSummary(update.sources)}</span>
+                    </summary>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
+                      {update.sources.map((source) => (
+                        <a
+                          key={source.url + source.label}
+                          href={source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{
+                            color: "var(--text-tertiary)", textDecoration: "none", fontSize: "var(--fs-xs)",
+                            fontFamily: "var(--font-mono)", border: "1px solid var(--border-subtle)",
+                            borderRadius: "var(--radius-sm)", padding: "4px 8px", background: "var(--bg-base)",
+                            lineHeight: 1.45,
+                          }}
+                        >
+                          {source.label}
+                        </a>
+                      ))}
+                    </div>
+                  </details>
                 </div>
               ))}
             </div>

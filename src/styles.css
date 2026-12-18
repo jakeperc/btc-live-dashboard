@@ -3799,3 +3799,34 @@ button, a, [role="button"], [role="tab"], [role="radio"] { -webkit-tap-highlight
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ─── Market Updates: collapsible sources ─── */
+.update-sources > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+.update-sources > summary::-webkit-details-marker { display: none; }
+.update-sources > summary:hover,
+.update-sources > summary:focus-visible { color: var(--text-secondary); }
+.update-sources-caret { display: inline-block; transition: transform 0.2s ease; }
+.update-sources[open] .update-sources-caret { transform: rotate(90deg); }
+.update-sources-outlets {
+  font-weight: 400;
+  color: var(--text-dim);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) { .update-sources-caret { transition: none; } }
