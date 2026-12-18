@@ -16,8 +16,13 @@ export const MEMPOOL_BLOCKS_URL = "https://mempool.space/api/v1/blocks";
 export const MEMPOOL_DIFFICULTY_URL = "https://mempool.space/api/v1/difficulty-adjustment";
 export const MEMPOOL_LIGHTNING_URL = "https://mempool.space/api/v1/lightning/statistics/latest";
 export const COINGECKO_GLOBAL_URL = "https://api.coingecko.com/api/v3/global";
-// blockchain.info exposes full daily BTC price history (CORS-enabled, no auth).
+// Long price history: Bitstamp's public daily candles (key-free, CORS *), 1,000
+// days per request, history from 2011-08-18. Fetched as parallel pages.
 // CoinGecko's market_chart endpoint requires a paid plan for ranges > 1 year as of 2025.
+// blockchain.info is the fallback only: since Dec 2026 it answers 502 to any
+// request carrying an Origin header, i.e. every browser fetch (issue #8).
+export const BITSTAMP_OHLC_URL = "https://www.bitstamp.net/api/v2/ohlc/btcusd/";
+export const BITSTAMP_HISTORY_START_SEC = 1313625600; // 2011-08-18, Bitstamp's first daily candle
 export const LONG_TERM_CHART_URL = "https://api.blockchain.info/charts/market-price?timespan=all&format=json&cors=true";
 // CoinGecko market_chart for last 90 days — free-tier, auto-hourly granularity (≤90 days), covers 1M + 3M ranges.
 export const MEDIUM_TERM_CHART_URL = "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=90";
@@ -31,7 +36,7 @@ export const LIVE_PRICE_POLL_MS = 30 * 1000;         // Coinbase ticker; the hea
 export const MARKET_DATA_POLL_MS = 10 * 60 * 1000;   // CoinGecko market data + mempool basics; the 7-day sparkline only moves hourly
 export const SLOW_DATA_POLL_MS = 30 * 60 * 1000;     // Fear & Greed updates daily; difficulty + lightning hourly-ish
 export const LAST_BLOCK_POLL_MS = 60 * 1000;         // re-fetch the block list every 60s; the "time since" display ticks every 1s client-side
-export const LONG_TERM_POLL_MS = 60 * 60 * 1000;     // blockchain.info daily closes; one new point a day, so hourly is plenty
+export const LONG_TERM_POLL_MS = 60 * 60 * 1000;     // daily closes; one new point a day, so hourly is plenty
 export const MEDIUM_TERM_POLL_MS = 30 * 60 * 1000;   // CoinGecko hourly data; a new point every hour, well within free-tier limits
 export const NEWS_POLL_MS = 10 * 60 * 1000;          // RSS via rss2json; headlines rarely change faster than this
 // Backoff ceilings: after repeated failures a fetcher never waits longer than

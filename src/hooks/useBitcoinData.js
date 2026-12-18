@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { COINBASE_TICKER_URL, COINGECKO_MARKET_URL, MEMPOOL_BLOCK_URL, MEMPOOL_HASHRATE_URL, MEMPOOL_FEES_URL, MEMPOOL_MEMPOOL_URL, MEMPOOL_BLOCKS_URL, MEMPOOL_DIFFICULTY_URL, MEMPOOL_LIGHTNING_URL, COINGECKO_GLOBAL_URL, LONG_TERM_CHART_URL, MEDIUM_TERM_CHART_URL, FEAR_GREED_URL, LIVE_PRICE_POLL_MS, MARKET_DATA_POLL_MS, SLOW_DATA_POLL_MS, LAST_BLOCK_POLL_MS, LONG_TERM_POLL_MS, MEDIUM_TERM_POLL_MS, LIVE_PRICE_BACKOFF_CAP_MS, POLL_BACKOFF_CAP_MS } from "../lib/constants.js";
+import { COINBASE_TICKER_URL, COINGECKO_MARKET_URL, MEMPOOL_BLOCK_URL, MEMPOOL_HASHRATE_URL, MEMPOOL_FEES_URL, MEMPOOL_MEMPOOL_URL, MEMPOOL_BLOCKS_URL, MEMPOOL_DIFFICULTY_URL, MEMPOOL_LIGHTNING_URL, COINGECKO_GLOBAL_URL, LONG_TERM_CHART_URL, BITSTAMP_OHLC_URL, BITSTAMP_HISTORY_START_SEC, MEDIUM_TERM_CHART_URL, FEAR_GREED_URL, LIVE_PRICE_POLL_MS, MARKET_DATA_POLL_MS, SLOW_DATA_POLL_MS, LAST_BLOCK_POLL_MS, LONG_TERM_POLL_MS, MEDIUM_TERM_POLL_MS, LIVE_PRICE_BACKOFF_CAP_MS, POLL_BACKOFF_CAP_MS } from "../lib/constants.js";
 import { toFiniteNumber, BTC_CACHE_KEY, readPriceCache } from "../lib/format.js";
 import { createPoller } from "./ui.jsx";
 
@@ -179,7 +179,8 @@ export const useBitcoinData = () => {
       return out;
     };
 
-    // blockchain.info returns all-time daily { x: unixSec, y: priceUSD } points (~5500+ from 2010).
+    // Takes daily { x: unixSec, y: priceUSD } points (Bitstamp closes from 2011-08,
+    // or blockchain.info from 2010 on the fallback path).
     // Keep full daily resolution so PriceChart can slice any sub-range and apply per-range downsampling.
     const downsampleLongTerm = (values) => {
       if (!Array.isArray(values) || values.length === 0) return [];
@@ -195,6 +196,32 @@ export const useBitcoinData = () => {
         });
       }
       return out;
+    };
+
+    // Bitstamp daily candles, paged 1,000 days at a time from its first candle
+    // to today, fetched in parallel. Each candle's close becomes one point
+    // (today's candle is still open: its close is the latest trade).
+    const fetchBitstampHistory = async () => {
+      const DAY = 86400, PAGE = 1000;
+      const nowSec = Math.floor(Date.now() / 1000);
+      const starts = [];
+      for (let t = BITSTAMP_HISTORY_START_SEC; t <= nowSec; t += PAGE * DAY) starts.push(t);
+      const pages = await Promise.all(starts.map(async (start) => {
+        const res = await fetchWithDeadline(`${BITSTAMP_OHLC_URL}?step=${DAY}&limit=${PAGE}&start=${start}`, { signal: ac.signal, cache: "no-store" });
+        if (!res.ok) throw new Error(`Bitstamp ohlc HTTP ${res.status}`);
+        const json = await res.json();
+        const ohlc = json?.data?.ohlc;
+        if (!Array.isArray(ohlc)) throw new Error("Bitstamp ohlc: no candles");
+        return ohlc;
+      }));
+      const byTs = new Map();
+      for (const page of pages) for (const c of page) {
+        const x = Number(c?.timestamp), y = Number(c?.close);
+        if (Number.isFinite(x) && Number.isFinite(y) && y > 0) byTs.set(x, { x, y });
+      }
+      const values = [...byTs.values()].sort((a, b) => a.x - b.x);
+      if (values.length < 1000) throw new Error(`Bitstamp ohlc: only ${values.length} days`);
+      return values;
     };
 
     // CoinGecko market_chart returns [[timestamp_ms, price], ...] — already in ms, no conversion.
@@ -524,10 +551,17 @@ export const useBitcoinData = () => {
       longFreshUntil = 0;
       longTermInFlight = true;
       try {
-        const res = await fetchWithDeadline(LONG_TERM_CHART_URL, { signal: ac.signal, cache: "no-store" });
-        if (!res.ok) throw new Error(`blockchain.info market-price HTTP ${res.status}`);
-        const json = await res.json();
-        const downsampled = downsampleLongTerm(json?.values);
+        let values;
+        try {
+          values = await fetchBitstampHistory();
+        } catch (e) {
+          if (e.name === "AbortError" || cancelled) throw e;
+          // Fallback: blockchain.info (rejects browser-origin requests as of Dec 2026, issue #8).
+          const res = await fetchWithDeadline(LONG_TERM_CHART_URL, { signal: ac.signal, cache: "no-store" });
+          if (!res.ok) throw new Error(`blockchain.info market-price HTTP ${res.status}`);
+          values = (await res.json())?.values;
+        }
+        const downsampled = downsampleLongTerm(values);
         if (cancelled) return;
         if (downsampled.length === 0) return false;
         setData((prev) => ({ ...prev, longTermChart: downsampled }));
