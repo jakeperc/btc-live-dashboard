@@ -304,7 +304,8 @@ export const DashboardTab = ({ btc, setActiveTab }) => {
           {updatesExpanded && (
             <div className="market-updates-grid" style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              // One card after another: long, uneven cards left gaps three to a row (issue #9).
+              gridTemplateColumns: "minmax(0, 1fr)",
               gap: 12,
             }}>
               {CURATED_MARKET_UPDATES.map((update, index) => (

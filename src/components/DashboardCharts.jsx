@@ -62,7 +62,7 @@ export const PriceChart = memo(({ sevenDay, mediumTerm, longTerm, sevenDaySettle
   const cfg = PRICE_CHART_RANGES.find((r) => r.id === range) || PRICE_CHART_RANGES[0];
   const isMobile = useIsMobile();
 
-  // Source selection: seven=7D sparkline, medium=CoinGecko 90d hourly, long=blockchain.info all-time (one close every 4 days).
+  // Source selection: seven=7D sparkline, medium=CoinGecko 90d hourly, long=Bitstamp daily closes since Aug 2011.
   // 7D normally comes from CoinGecko's sparkline. If that request has FAILED
   // (not merely "not answered yet" — hence sevenDaySettled, so a healthy load
   // never draws the chart twice) and the 90-day hourly series is here, its
@@ -131,7 +131,7 @@ export const PriceChart = memo(({ sevenDay, mediumTerm, longTerm, sevenDaySettle
   const rangeStart = fmtRangeDate(data[0]?.t);
   const rangeEnd   = fmtRangeDate(data[data.length - 1]?.t);
   const rangeLabel = cfg.days === Infinity
-    ? "All time"
+    ? (rangeStart ? `Since ${rangeStart}` : "All time")
     : rangeStart && rangeEnd
       ? `${rangeStart} – ${rangeEnd}`
       : cfg.label;
@@ -489,7 +489,7 @@ export const PowerLawChart = memo(({ longTerm }) => {
           <div style={{ marginTop: 10, fontSize: "var(--fs-xs)", lineHeight: 1.5, color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
             Model: <span style={{ color: "var(--text-muted)" }}>ln(price) = {calc.model.a.toFixed(2)} + {calc.model.b.toFixed(2)}·ln(days since genesis)</span>, fit on {fmt(calc.model.n)} closing prices (one every four days) through {FIT_FREEZE_LABEL}.
             {calc.cal1 != null && <> Out-of-sample, price closed within ±1σ on <span style={{ color: "var(--text-muted)" }}>{calc.cal1.toFixed(0)}%</span> and ±2σ on <span style={{ color: "var(--text-muted)" }}>{calc.cal2.toFixed(0)}%</span> of the {fmt(calc.oos)} readings since.</>}
-            {" "}A power law assumes a non-stationary process keeps behaving — it can break. Descriptive, not a forecast or buy/sell signal. <SourceLink href="https://www.blockchain.com/explorer/charts/market-price" label="blockchain.com" />
+            {" "}A power law assumes a non-stationary process keeps behaving — it can break. Descriptive, not a forecast or buy/sell signal. <SourceLink href="https://www.bitstamp.net/api/" label="Bitstamp daily closes, from Aug 2011" />
           </div>
         </>
       )}
