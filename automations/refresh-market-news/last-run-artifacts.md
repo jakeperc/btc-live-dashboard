@@ -1,120 +1,122 @@
 # refresh-market-news Last-Run Artifacts
-**Run Date:** December 21, 2026 (about 11:05–11:20 UTC; Monday morning in New York) — scheduled Monday run, unattended, no force hint
-**Research Window:** Dec 17 – Dec 21, 2026
-**Previous asOf:** DEC 17, 2026 ($45,632 at 11:07 UTC Dec 17; three days of fund withdrawals −$825.5M; Strategy 853,500 BTC)
-**Current asOf:** DEC 21, 2026 ($45,096 at 11:07 UTC Dec 21; week to Dec 20 −2.4%; 64.2% below ATH)
-**4-week cutoff used for HISTORICAL_HIGHLIGHTS:** Nov 23, 2026 (asOf − 28 days)
-**Rebuild:** NOT run (orchestrator builds once at the end). `npm run check:plain -- --file src/data/market-news.js`: first pass exit 1 (hard 0, soft 1: `CURATED[0].detail` 153 words vs cap 150); fixed once; second pass **exit 0** (structural 0, hard 0, soft 0). `npm run check:schema` clean (10 modules).
+**Run Date:** December 24, 2026 (about 11:05–11:20 UTC; Thursday morning in New York) — scheduled Thursday run, unattended, no force hint
+**Research Window:** Dec 21 – Dec 24, 2026
+**Previous asOf:** DEC 21, 2026 ($45,096 at 11:07 UTC Dec 21; week to Dec 20 −2.4%; Strategy 853,500 BTC)
+**Current asOf:** DEC 24, 2026 ($48,155 at 11:07 UTC Dec 24; up 3.7% from Dec 21 00:00 UTC; 61.8% below ATH)
+**4-week cutoff used for HISTORICAL_HIGHLIGHTS:** Nov 26, 2026 (asOf − 28 days)
+**Rebuild:** NOT run (orchestrator builds once at the end). `npm run check:plain -- --file src/data/market-news.js`: first pass exit 1 (hard 0, soft 5: four `plain` opening sentences over 25 words, one "preferred" dialect hit in `FALLBACK_NEWS[1]`); fixed once; second pass **exit 0** (structural 0, hard 0, soft 0). `npm run check:schema` clean (10 modules).
 **Edit method:** anchored `Edit` calls per constant. `NEWS_FEEDS`, file headers and `SIX_MONTH_HIGHLIGHTS` untouched. `index.html` meta not touched (slot 1 stays MARKETS).
 
 ## Significance gate
-Open for slots 1, 2, 4 and 5 — each has a dated development since its `asOf`. **Closed for slot 3 (CORPORATE TREASURY):** Strategy's weekly 8-K due Monday Dec 21 had not been filed at run time (about 6:10 a.m. ET); EDGAR's latest Strategy 8-K is still the Dec 16 one, and Trump Media has filed only Form 3s (Dec 18). The card is byte-identical.
+**Open for all five slots** — each has a dated primary-source development since its `asOf`. No slot was replaced; all five were refined.
 
-## Slots this run (four refined, one kept; none replaced)
-1. MARKETS (theme) — refined. Week to Dec 20 down 2.4% while U.S. stocks rallied; about $45,100 on Dec 21; on course for a second losing calendar year.
-2. PROTOCOL — refined. Dec 17 Waystone revision (Pieter Wuille) drops the tripwire; exposed-key supply fell 1.56M BTC in a month. The Dec 16 AI-written paper left the card prose but stays in sources.
-3. CORPORATE TREASURY — kept unchanged (gate closed).
-4. MACRO — refined. ECB rise Dec 17, Bank of Japan rise to 1.5% Dec 18, Bank of England hold 5–4; 10-year yield back to 4.98%; January Fed rise at 83.1%; Senate adjourned until 2027.
-5. ETFs — refined. Week to Dec 18 −$902.3M; six-day withdrawal run ended by +$12.6M on Dec 18.
+## Slots this run (five refined; none replaced)
+1. MARKETS (theme) — refined. About $48,200 on Dec 24, up about 4% so far this week after a Dec 22 jump that followed Anthropic's research note; dipped to about $46,100 on the Dec 23 inflation report.
+2. PROTOCOL — refined. Dec 22: Anthropic published a 17-chapter review of the Dec 7 upgrade design; it finds gaps and says nothing about the reported weakness. Waystone debate continues, no date.
+3. CORPORATE TREASURY — refined. Strategy's Dec 21 8-K: 1,500 BTC bought, none sold, 855,000 held. Bitmax (South Korea) plans to sell all 551.5 BTC by Dec 31.
+4. MACRO — refined. Nov PCE inflation 3.8% (Dec 23); 10-year yield 5.03%; January Fed rise at about 85%. The Senate/funding sentence was dropped (the Editor's note said it had no stated link to Bitcoin).
+5. ETFs — refined. Dec 21–23: −$274.3M over three days (slower than last week); December about −$2.0B.
+
+De-dup check: price / protocol upgrade and encryption worry / corporate holders / interest rates and inflation / fund flows — five distinct drivers. The theme mentions the Anthropic note as the trigger of the Dec 22 jump; the detail lives only in the PROTOCOL card.
 
 ## Day-of-week anchor
-- Dec 21, 2026 is a **Monday**. Dec 17 Thu (ECB rise; Bank of England hold; Block charged; Waystone posted 22:16 UTC) · Dec 18 Fri (Bank of Japan rise; fund inflow +$12.6M; Optech #436) · Dec 19 Sat (price high $47,272) · Dec 20 Sun (Senate confirmations, adjournment; week ends $46,416).
+- Dec 24, 2026 is a **Thursday**. Dec 21 Mon (Strategy 8-K; Bitmax filing; week low) · Dec 22 Tue (Anthropic note; price jump; House leaders' letter) · Dec 23 Wed (November PCE; trade truce extension) · Dec 25 Fri (options expiry; U.S. markets closed).
 
 ## Price (validated, CoinGecko API)
-- Dec 21 11:07 UTC: **$45,096**; 24h high $47,280, low $45,081; −2.8% 24h; −3.8% 7d; −5.2% 14d; −22.1% 30d; **−64.2% from ATH $126,080** (Oct 6, 2025); market cap $907.3B.
-- 00:00 UTC: Dec 14 $47,577 · Dec 15 $45,710 · Dec 16 $44,252 · Dec 17 $43,998 · Dec 18 $44,774 · Dec 19 $45,715 · Dec 20 $47,043 · Dec 21 $46,416.
-- Hourly extremes: Dec 17 high $46,251 (18:00) · Dec 18 low $44,059 (14:00) · **Dec 19 high $47,272 (14:00)** · Dec 20 low $46,140 (15:00) · Dec 21 low $45,304 (09:00). Week low remains $42,667 hourly at 18:00 UTC Dec 16 (24-hour low read on Dec 17: $42,516; the cards say "about $42,500").
-- Derived: $47,577 to $46,416 is **−2.4% for the week to Dec 20** (one winning week, then a loss again); from Dec 1 open $59,552, $45,096 is −24.3%. The Dec 5 hourly low of $41,334 was not broken.
-- Fear & Greed: Dec 17 8 · Dec 18 10 · Dec 19 12 · Dec 20 13 · Dec 21 14 (Extreme Fear every day; rising for six days).
-- CoinDesk, Dec 21 (fetched): bitcoin slipped 2% last week; Nasdaq 100 +5.75% (biggest week since April); S&P 500 up more than 3% (biggest since August); 10-year yield cited at 4.98%.
-- CoinDesk, Dec 21 (fetched): bitcoin down nearly 50% since last December after a 6% drop in 2025; no two losing calendar years in a row before. **Press only — the yearly figures were not recomputed from price data this run.**
+- Dec 24 11:07 UTC: **$48,155**; 24h high $48,336, low $46,148; +2.1% 24h; +6.0% 7d; +0.5% 14d; −19.3% 30d; −44.7% 1y; **−61.8% from ATH $126,080**; market cap $969.1B.
+- 00:00 UTC: Dec 17 $43,998 · Dec 18 $44,774 · Dec 19 $45,715 · Dec 20 $47,043 · Dec 21 $46,416 · Dec 22 $44,995 · Dec 23 $48,022 · Dec 24 $47,005.
+- Hourly extremes since Dec 21: low **$44,671** (21:00 UTC Dec 21); high **$48,723** (23:00 UTC Dec 22).
+- Derived: $46,416 to $48,155 is **+3.7%** ("about 4% so far this week"). The Dec 5 hourly low of $41,334 was not approached.
+- Press intraday highs for Dec 22 differ: Cointelegraph "above $49,000", Bitcoin Magazine "$49,500". The cards use neither; they say "jumped about 5% in two hours" (CoinDesk) and cite the CoinGecko hourly high in a source label.
+- Dec 23 low: CoinGecko 24h low $46,148; Bitcoin Magazine gives $46,073 on Coinbase at 10:19 a.m. ET. Cards say "about $46,100".
+- Fear & Greed: Dec 21 14 · Dec 22 12 · Dec 23 10 · Dec 24 13 (Extreme Fear every day).
 - `FALLBACK_ATH` is 126,080; no price in any edited field is above it.
 
-## ETF flows (validated, TFTC tracker, Farside-matched; updated Dec 18, revisions checked Dec 21 5:00 a.m. ET)
-- Dec 14 −$293.1M · Dec 15 −$250.8M · Dec 16 −$281.6M · Dec 17 −$89.4M (IBIT −36.4, FBTC −33.0, GBTC −62.1) · Dec 18 +$12.6M (IBIT +18.6, FBTC +3.0) → **week −$902.3M** (IBIT −$433.2M, FBTC −$394.7M; sums computed here).
-- Six trading days of net withdrawals in a row, Dec 10–17: −$1,153.2M. Ended Dec 18.
-- **December to date −$1,706.9M** over fourteen trading days (5 inflow days, 9 outflow days).
-- Weeks: Dec 1–4 −$1,375.4M on TFTC rows (the card's "$1.8B week ended Dec 4" includes Nov 30) · Dec 7–11 +$570.8M · Dec 14–18 −$902.3M. One inflow week in the last eight.
-- Cointelegraph, Dec 21 (fetched; SoSoValue): about $902M net outflows last week; Friday +$12.6M ended a six-session streak of about $1.15B — matches TFTC.
-- farside.co.uk/btc not retried (403 on prior runs).
+## ETF flows (validated, TFTC tracker, Farside-matched; updated Dec 23, revisions checked Dec 24 5:00 a.m. ET)
+- Dec 21 −$216.7M (IBIT −102.0, FBTC −100.8) · Dec 22 −$77.4M (IBIT +8.3, FBTC −4.0) · Dec 23 +$19.8M (IBIT +58.7, FBTC +5.1) → **three days −$274.3M** (IBIT −35.0, FBTC −99.7; sums computed here).
+- Dec 14–18 rows unchanged (no revisions). Same three days a week earlier: −$825.5M.
+- **December to date −$1,981.2M** by the rows; the page says $2.0B over seventeen trading days (6 inflow, 11 outflow).
+- Cointelegraph, Dec 23 (fetched; SoSoValue): $77.4M net outflows in the latest session; December about $2B — matches.
+- farside.co.uk/btc not retried.
 
-## Strategy and other corporate holders (no change to the card)
-- EDGAR submissions for Strategy (CIK 1050446), fetched Dec 21: latest 8-Ks are Dec 16 and Dec 14; a Form 4 on Dec 17. **No 8-K dated Dec 21 yet.** Holdings stand at 853,500 BTC at $75,392 average. At $45,096 that is about $38.5B, about 40% below cost.
-- EDGAR submissions for Trump Media (CIK 1849635): eight Form 3s filed Dec 18 (new insiders after the TAE merger); nothing on bitcoin.
-- Cointelegraph, Dec 16 (fetched; not in the cards): Strategy's head of investor relations, Chaitanya Jain, said on a podcast on Monday Dec 14 that the company "did overissue" STRC preferred shares and may hold back more cash; about $2.3B spent buying back STRC since Oct 1 against $402M on bitcoin; no bitcoin sale reported.
-- Metaplanet: nothing new found.
+## Strategy and other corporate holders
+- **Strategy 8-K filed Dec 21, 2026 (fetched; accession 0001193125-26-504333; period Dec 14–20):** 1,500 BTC for $68.3M at $45,551 average; **855,000 BTC** at $75,340 average, $64.42B cost; no bitcoin sales; 10,933,462 MSTR shares sold for $629.5M net ($328.3M to repurchase 3,530,104 STRC, $68.3M to bitcoin, $232.9M to USD Cash); USD Reserve $3.66B; USD Cash $1.08B; no new debt.
+- Derived: 855,000 × $48,200 is about $41.2B, about 36% below cost; 1,500 BTC is about 3.3 days of issuance (450 a day); $328.3M is 4.8 times $68.3M.
+- EDGAR submissions for Strategy: three Form 4s on Dec 22; no later 8-K.
+- **Bitmax (Cointelegraph, Dec 22, fetched):** Kosdaq-listed; filing on Monday Dec 21 to convert all 551.5 BTC (about 34.96B won, roughly $26M) to USDt by Dec 31; reasons include "cryptographic security concerns" and U.S. tightening. The DART filing itself was not fetched.
+- Trump Media (EDGAR submissions, fetched): only Forms 3 and 4 since the Dec 17 8-K.
+- Metaplanet: web search only — coverage still describes the Dec 4 policy (may sell up to about 15%); no executed sale reported.
 
 ## The encryption story
-- **Waystone (Delving Bitcoin topic 3789, fetched):** posted by Pieter Wuille (sipa) Dec 17, 2026, 22:16 UTC. New P2MR output type (draft BIP 360); key types P-521, SHRINCS (draft BIP 363), a hybrid, or any of those plus secp256k1; **standalone secp256k1 excluded**; "The most important change is the removal of Tripwire and expected disabling"; SHRINCS backup branches no longer required; cites "Very recent developments that bring into question the security of smaller elliptic curves"; **no timeline or activation method**. 128 posts by Dec 21 (latest.json).
-- **Bitcoin Magazine, Dec 18 (fetched):** soft fork, no date; Matt Corallo: "We received a lot of push-back on this approach"; James O'Beirne (Hashcover co-author): "Disallowing bare secp256k1 is a non-starter for me"; Francis Pouliot opposes "Waystone as is"; Wei Tang: "a good compromise". Hashcover was posted Dec 11 and keeps secp256k1 available alone.
-- **Bitcoin Optech #436, Dec 18 (fetched; year-in-review issue):** confirms the Dec 17 revision dropped the tripwire; draft BIP 363 is SHRINCS; discussion ongoing. The nine developers still aim for draft proposals by the end of January 2027.
-- **Delving latest.json (fetched):** new threads Dec 18–21 on Hashstone (3835, 39 posts), public-key confidentiality (3802), unmigrated coins (3834). None cites new public detail of the reported weakness.
-- **CoinDesk, Dec 21 (fetched; Glassnode data):** bitcoin behind revealed keys fell to 5.61M BTC on Dec 20 (27.9% of mined coins) from about 7.17M a month earlier, **−1.56M BTC, the largest 30-day decline on record**; Binance moved about 506,400 BTC on Dec 6, 11 and 12 (CryptoQuant); Upbit moved its coins Dec 10; about 1.86M BTC sit in formats that reveal keys by design. Press report of third-party data; cited as a source label and a FALLBACK_NEWS line, and in the card only as "Exchanges have been moving coins to addresses that hide their keys."
-- **No new statement** from the NSA, Anthropic or OpenAI was found. Whether Bitcoin's curve is affected is still not public.
+- **Anthropic note (GitHub, fetched):** `anthropics/crypto-notes`, note "000011: Notes on a design for a Bitcoin cryptography upgrade", "By Claude". Seventeen chapters on the Dec 7 design by Antoine Poinsot and nine collaborators. "This note asks what it takes for the design's mechanisms to do what the authors intend." It does **not** say whether secp256k1 or any curve is weakened and does not mention the Dec 5 joint statement. The page carries no date; Dec 22 comes from CoinDesk and Delving thread 3972. The Tripwire is described as disabling the ECC (curve-based) leaves — the PROTOCOL card now says "turned off curve-based locks", answering the Editor's Dec 21 query.
+- **CoinDesk, Dec 23 (fetched):** gaps — wallets can skip a working backup; backup signature 5,777 bytes, about 90 times a 64-byte signature; worst-case block verify 3 s to 33 s under one rule change; about 4,700 payments a block today against just over 300 with the backup method.
+- **CoinDesk, Dec 22 (fetched):** bitcoin up about 5% over two hours on Tuesday, topping $48,000, after the notes; ZEC up more than 20%.
+- **CoinDesk, Dec 24 (fetched):** Delving analysis by "Faycal": a $20 amount would cost about $1.40 (7%) to spend with the backup signature.
+- **Delving latest.json (fetched):** Waystone thread 3789 at 164 posts; Hashstone 3835 at 242; new threads Dec 22–23 (3972 reader's map of the Anthropic note, 3980 "Waystone in the Fog of War", 3997, 3995). No new public detail of the reported weakness. Threads 3972 and 3980 were fetched and read.
+- **House letter (financialservices.house.gov press release, fetched), Dec 22:** Crawford, Himes, Hill and Waters urge financial firms to adopt post-quantum cryptography; "we expect you to be leaders in this cryptographic sprint"; no deadline; Bitcoin not named. "Immediately" is from Bitcoin Magazine's report of the letter text.
+- Still no statement on whether Bitcoin's curve is affected.
 
-## Macro and Congress (adjacency sweep)
-- Treasury par yields (2y/10y/30y, fetched): Dec 14 4.72/4.86/5.24 · Dec 15 4.67/4.84/5.24 · Dec 16 4.71/4.90/5.30 · Dec 17 4.81/4.99/5.38 · Dec 18 4.81/4.98/5.37.
-- CentralBank.watch (updated Dec 18, fetched): 83.1% odds of a quarter-point Fed rise on Jan 27, 2027; 16.9% hold; 94.8% odds the rate is higher by Mar 17.
-- BLS PPI, November 2026 (released Dec 15, fetched): final demand −0.1% on the month; +5.7% over twelve months. Source label only.
-- Reuters via BNN Bloomberg (Dec 17, updated Dec 18, fetched): ECB +25bp on Dec 17 (Lagarde: no commitment to a path; a February rise looks unlikely); Bank of Japan +25bp to 1.5% on Dec 18, highest since 1995; Bank of England held at 4%, 5–4, four voting to raise; Fed Chair Kevin Warsh: "A synchronous tightening is to be expected".
-- Bank of Japan statements page (fetched) lists the Dec 18 "Change in the Guideline for Money Market Operations"; the PDF text could not be read.
-- CoinDesk, Dec 20 (fetched): the Senate confirmed Kristin Johnson (D) and Steven Levine to the SEC, and Matthew Rowland (D) and Nathan Anonick to the CFTC, 50–47, in a package of 103 nominations early Sunday Dec 20, in its final hours **before adjourning until 2027**. So no Senate floor action on H.R. 3633 (CLARITY) is possible before January; the article does not mention the bill. Funding still runs to March 19, 2027.
-- Upcoming (Cointelegraph, Dec 21; schedule not checked against bea.gov): November PCE inflation on Wed Dec 23; about $9.5B of Bitcoin options expire on Deribit on Fri Dec 25 ($5.5B calls, $4B puts); U.S. stock markets close early Dec 24 and are closed Dec 25.
-
-## Other stories validated (headlines only)
-- **Block / Cash App:** U.S. Attorney's Office SDNY charged Block with a Bank Secrecy Act violation, announced Thursday Dec 17; three-year deferred prosecution agreement; $964.4M total ($200M criminal penalty + $764.4M forfeiture; $200M credit, net $764.4M); conduct Nov 2019–Mar 2023; about 47% of bitcoin peer-to-peer volume Jan 2022–Feb 2023 (nearly $424M) tied to suspended or closed accounts. Fetched: Cointelegraph Dec 18 and The Block Dec 18. The justice.gov release returned an empty page.
-- **Texas grid fees (Cointelegraph, Dec 18, fetched; not used):** the Public Utility Commission of Texas approved transmission fees based on twelve monthly peaks and 15-year minimum fees for new connections of 75 MW or more; applies to miners and data centers.
+## Macro (adjacency sweep)
+- **BEA PCE price index page (fetched):** November 2026 +3.8% over twelve months (Oct 3.9, Sep 3.7, Aug 3.5); released Dec 23; next Jan 28, 2027.
+- Bitcoin Magazine, Dec 23 (fetched): headline +0.1% m/m; core +0.2% m/m, **+3.4%** y/y; Q3 GDP 4.3%. Core figure is press only (also Cointelegraph).
+- Treasury par yields (2y/10y/30y, fetched): Dec 21 4.86/5.02/5.41 · Dec 22 4.85/5.02/5.41 · Dec 23 4.86/5.03/5.42.
+- CentralBank.watch (updated Dec 23, fetched): 85.5% odds of a quarter-point rise on Jan 27; 14.6% hold; 96.0% higher by Mar 17.
+- Cointelegraph, Dec 24 (fetched): the U.S.–China trade truce was extended six months to July 10, 2027, announced Dec 23 by Treasury Secretary Scott Bessent; the House passed the Export Controls Modernization Act on Monday (the article's "Monday, Dec. 22" is a date slip; Monday was Dec 21). Used only as a `FALLBACK_NEWS` line.
+- Congress is adjourned until January; funding runs to March 19, 2027. No floor-time contention this week.
+- CoinDesk, Dec 23 (fetched; Deribit): $9.26B of bitcoin options (195,000+ contracts; 123,109 calls, 72,748 puts) expire Dec 25; max pain $60,000.
 
 ## HISTORICAL_HIGHLIGHTS changes (14 before → 14 after)
-- Nothing aged out by date (oldest item Dec 2; cutoff Nov 23).
-- Added 6: Dec 20 week −2.4% · Dec 20 Senate confirms SEC/CFTC commissioners and adjourns · Dec 18 funds −$902M week · Dec 18 Bank of Japan and ECB rises · Dec 17 Waystone · Dec 17 Block $964M penalty.
-- Removed 6 to hold the cap at 14: Dec 16 price dip (folded into Dec 20) · Dec 16 fund withdrawals (superseded) · Dec 13 weekly gain · Dec 11 Senate stopgap vote · Dec 7 ten-developer design (superseded by Waystone) · Dec 5 Anthropic/OpenAI statement.
+- Nothing aged out by date (oldest item Dec 2; cutoff Nov 26).
+- Added 4: Dec 23 PCE inflation · Dec 22 Anthropic review and price jump · Dec 22 House leaders' letter · Dec 21 Strategy 1,500 BTC and Bitmax.
+- Removed 4 to hold the cap at 14: Dec 18 Bank of Japan/ECB · Dec 16 AI-written paper · Dec 14 Strategy 500 BTC (superseded) · Dec 4 $1.8B fund week.
 
 ## FALLBACK_NEWS (all four replaced)
-- Dec 21 price near $45,100 (starred) · Dec 21 funds lost about $902M last week (starred) · Dec 21 exposed-key supply down 1.56M coins in a month · Dec 20 Senate confirms SEC/CFTC commissioners and adjourns.
+- Dec 24 price near $48,200 (starred) · Dec 23 PCE 3.8% (starred) · Dec 23 U.S.–China truce extended · Dec 22 Anthropic review and jump (starred).
 
 ## Primary-source URLs validated this run (fetch succeeded)
 - https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&community_data=false&developer_data=false
 - https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=8
 - https://api.alternative.me/fng/?limit=10
-- https://data.sec.gov/submissions/CIK0001050446.json and https://data.sec.gov/submissions/CIK0001849635.json (first 100,000 characters of each)
 - https://www.tftc.io/bitcoin-etf-flows/december-2026
+- https://data.sec.gov/submissions/CIK0001050446.json and https://data.sec.gov/submissions/CIK0001849635.json (first 100,000 characters of each)
+- https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm
+- https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade and https://github.com/anthropics/crypto-notes/
+- https://delvingbitcoin.org/latest.json, /t/.../3972, /t/waystone-in-the-fog-of-war/3980
+- https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411285
+- https://www.bea.gov/data/personal-consumption-expenditures-price-index
 - https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612
 - https://centralbank.watch/federal-reserve/
-- https://www.bls.gov/news.release/ppi.nr0.htm
-- https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/index.htm (index only)
-- https://delvingbitcoin.org/latest.json
-- https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
-- https://bitcoinops.org/en/newsletters/2026/12/18/
 
 ## Press fetched (supporting)
-- CoinDesk Dec 21 — https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why
-- CoinDesk Dec 21 — https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss
-- CoinDesk Dec 21 — https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month
-- CoinDesk Dec 20 — https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules
-- Cointelegraph Dec 21 — https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows
-- Cointelegraph Dec 18 — https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures
-- Cointelegraph Dec 18 — https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers (not cited)
-- Cointelegraph Dec 16 — https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns (not cited)
-- The Block Dec 18 — https://theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074
-- Bitcoin Magazine Dec 18 — https://bitcoinmagazine.com/news/bitcoin-developers-publish-waystone
-- Reuters via BNN Bloomberg Dec 17/18 — https://www.bnnbloomberg.ca/business/economics/2026/12/18/global-central-banks-enter-2027-at-different-hike-speeds/
+- CoinDesk Dec 22 — https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades
+- CoinDesk Dec 22 live blog — https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles (not cited)
+- CoinDesk Dec 23 — https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers
+- CoinDesk Dec 23 — https://www.coindesk.com/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears
+- CoinDesk Dec 24 — https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees
+- Bitcoin Magazine Dec 23 — https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report
+- Bitcoin Magazine Dec 23 — https://bitcoinmagazine.com/news/house-leaders-urge-financial-institutions
+- Cointelegraph Dec 22 — https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc
+- Cointelegraph Dec 23 — https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises
+- Cointelegraph Dec 24 — https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce
 - RSS feeds read for the headline survey: cointelegraph.com/rss/tag/bitcoin, coindesk.com/arc/outboundfeeds/rss/, bitcoinmagazine.com/feed
 
 ## Could not fetch or verify
-- **Strategy's Dec 21 weekly 8-K** — not filed at run time. The theme's milestone still lists it as due.
-- ECB press release (the 2026 index URL returned 404) and the Bank of Japan PDF (unreadable): both decisions are cited through Reuters. The ECB's new rate level (2.75% per search snippets) is NOT in the cards; the card says "by a quarter point".
-- justice.gov SDNY release on Block (empty page): cited through Cointelegraph and The Block.
-- The Senate adjournment and the 50–47 confirmation vote: CoinDesk only; senate.gov not checked. An earlier search snippet dated a related vote Dec 7 (apparently a procedural step); the cards use CoinDesk's Dec 20.
-- The Dec 23 PCE release date and the Dec 25 options expiry: Cointelegraph only. The PCE date is in the theme's milestone as "is due to report"; the options expiry is not in the cards.
-- "Second losing calendar year in a row, a first" (theme `whyItMatters`): CoinDesk only.
-- Glassnode's exposed-supply figures: via CoinDesk, not Glassnode's own dashboard.
+- The Anthropic note's publication date (the GitHub page shows none): Dec 22 via CoinDesk and Delving.
+- That the note *caused* the Dec 22 jump: press attribution only; the cards say the jump came "after" it.
+- Core PCE 3.4% and the monthly figures: press only; the BEA page fetched shows only the 3.8% headline.
+- Bitmax's DART filing: via Cointelegraph only. "South Korea's largest listed holder" is Cointelegraph citing BitcoinTreasuries.net.
+- The trade-truce extension: Cointelegraph only; treasury.gov not checked. Headline only, not in the cards.
+- The House letter's word "immediately": via Bitcoin Magazine; the PDF was not fetched (the committee press release was).
+- Metaplanet "no announced sale": search results only, no company filing fetched.
+- "Second losing calendar year in a row, a first": carried from CoinDesk Dec 21 (CoinGecko's −44.7% over one year is consistent).
+- The Dec 28 date for Strategy's next weekly 8-K is inferred from its Monday pattern.
 
 ## Carried sources not re-fetched this run (still cited in cards)
-- All CORPORATE TREASURY card sources; PROTOCOL: Zhang preprint, Bitcoin Magazine Dec 16, Cointelegraph Dec 16, Bernstein–Lange, The Block Dec 8, Decrypt Dec 8, Delving 3338, 3588 and 3166, Optech #435, arXiv 2612.13694, Cointelegraph Dec 9, Anthropic/OpenAI joint statement, CoinDesk Dec 3; MACRO: FOMC statement, projections, CPI, Senate roll call; ETFs: The Block Dec 9, StockAnalysis Dec 7, TFTC November.
+- PROTOCOL: every entry from the Waystone thread label downward (its label still says 128 posts by Dec 21; the new latest.json entry gives 164). CORPORATE TREASURY: the Dec 14, Dec 16 and Dec 7 Strategy 8-Ks and all Trump Media and CoinDesk Dec 4 entries. MACRO: Reuters/BNN, Bank of Japan, PPI, CoinDesk Dec 20, FOMC statement, projections, CPI, Senate roll call. ETFs: Cointelegraph Dec 21, TFTC earlier rows, The Block Dec 9, StockAnalysis Dec 7, TFTC November.
 
 ## Notes for the next agents
-- The CORPORATE TREASURY card still says "At $45,600 they are worth nearly 40% less than it paid"; at $45,096 the figure is about 40%, so the sentence holds. Refresh it when the Dec 21 8-K lands.
-- The MACRO card's CPI sentence was dropped to make room for the ECB and Bank of Japan; the CPI source stays.
-- `HISTORICAL_HIGHLIGHTS` new entries use the source name "TFTC" for the flow tracker actually fetched; older rows say "Farside Investors".
+- **`YARDSTICKS.strategy-holdings` in `src/data/fallbacks.js` still says 853,500 (as of Dec 13).** The Dec 21 8-K gives 855,000. Not this agent's file; the fallbacks/adoption owner should reconcile it, and `adoption.js` too.
+- Deep analysis: the Anthropic note is a design review, not a disclosure about the weakness. Do not write it as reassurance about Bitcoin's curve.
+- The Editor's Dec 21 cold-read gaps addressed here: the macro card no longer carries the Senate/funding sentence; the Waystone off-switch wording now follows the source ("curve-based locks").
+- The theme's `refreshedAt` was set to 2026-12-24T11:30:00Z.
 - All times here use the machine clock.

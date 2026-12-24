@@ -44,11 +44,11 @@ export const YARDSTICKS = [
   {
     key: "strategy-holdings",
     label: "Strategy's bitcoin holdings",
-    value: 853500,
+    value: 855000,
     unit: "BTC",
     plain: "Strategy alone holds about 850,000 coins",
-    asOf: "2026-12-13",
-    source: "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm", // 8-K filed Dec 14: BTC Update table, aggregate holdings as of Dec 13 (853,500 BTC)
+    asOf: "2026-12-20",
+    source: "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526504333/mstr-20261221.htm", // 8-K filed Dec 21: BTC Update table, aggregate holdings as of Dec 20 (855,000 BTC)
   },
   {
     key: "us-m2",

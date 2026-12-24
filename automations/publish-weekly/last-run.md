@@ -1,45 +1,39 @@
 # publish-weekly — last run
 
-**2026-12-17 (Thu) 11:21 UTC / 06:21 ET — scheduled run (`btc-publish-weekly`, started about 06:08 ET). Published.** First Thursday run of the Monday + Thursday cadence.
+**2026-12-21 (Mon) 12:07 UTC / 07:07 ET — scheduled run (`btc-publish-weekly`, started about 06:08 ET). Published.**
 
-- Pushed: **yes** — commit `30e75ef` on `master`, `Weekly refresh (Dec 17): bitcoin gives back last week's gain and dips near $42,500; thesis 0.45, Brier 0.19 over 68`.
-- Deploy: pages.yml run 50040942793 — https://github.com/jakeperc/btc-live-dashboard/actions/runs/50040942793 — **success**.
-- Site: `HTTP 200`, `Last-Modified: Thu, 17 Dec 2026 11:21:02 GMT`.
+- Pushed: **yes** — commit `f6594a7` on `master`, `Weekly refresh (Dec 21): bitcoin ends the week about 2% lower while u.s. stocks rally; thesis 0.45, Brier 0.18 over 72`.
+- Deploy: pages.yml run 50796780080 — https://github.com/jakeperc/btc-live-dashboard/actions/runs/50796780080 — **success**.
+- Site: `HTTP 200`, `Last-Modified: Mon, 21 Dec 2026 12:06:32 GMT`.
 - Gates:
-  - preflight clean (`master` at 4ad62eb, only Monday's record modified; fast-forwarded to 0f5208e, which brought in pull requests #6 and #7, including the Thursday cadence and an updated publisher playbook; the run followed the updated playbook)
-  - `npm run build` exit 0 (build stamp 2026-12-17T11:20:07Z; no `llms:` warnings in the build tail; `llms.txt` data as of 2026-12-14, as expected on a Thursday)
+  - preflight clean (`master` at bb903c4, only Thursday's record modified; already up to date with origin)
+  - `npm run build` exit 0 (build stamp 2026-12-21T12:05:30Z; no `llms:` warnings in the build tail; `llms.txt` data as of 2026-12-21)
   - `npm test` exit 0 (32 + 17 + 10 passed; check:llms clean)
-  - `check:plain -- --verify` exit 1 (structural 0, hard 0, soft 20; 90 cards, no numeric drift)
+  - `check:plain -- --verify` exit 1 (structural 0, hard 0, soft 20; 94 cards, no numeric drift)
 
 ## Refresh report
 | agent | run type | result |
 |---|---|---|
-| fallbacks | cadence (Haiku; 30.9 d of 30) | The five last-resort constants were polled and left unchanged, each inside its playbook threshold: price $45,632 against stored $47,204 (3.3%, threshold 5%); block 980,538 against 976,110 (+4,428, threshold 5,000); mined +4,466 (threshold 5,000); record high unchanged at $126,080. `YARDSTICKS`: Strategy holdings 850,849 → 853,500 (8-K filed Dec 14, as of Dec 13); U.S. M2 $23.3T → $23.5T (Fed H.6, Nov 24). `ETF_COMPLEX_FALLBACK` and `GLOBAL_CRYPTO_HOLDERS_FALLBACK` not verified, left as stored. |
-| adoption | cadence (Sonnet 5.5) | `COMPANY_HOLDINGS`: three rows, count unchanged. Strategy 853,000 → 853,500 (8-K Dec 14; 500 BTC bought Dec 7–13, no sales). Strive 43,452 → 44,310 (8-K Dec 14), now second. Twenty One Capital 43,514 → 44,035 (company release of Dec 4, read through a syndicated copy). Metaplanet unchanged at 44,000, now fourth; its status label was corrected from "Second-largest" to "Fourth-largest". Sort verified. `COUNTRY_HOLDINGS`, `ADOPTION_INDEX_TOP20`, `ADOPTION_DATA` not due. |
-| market-news | cadence (Fable) | Four themes refined, one kept, none replaced. 1: Bitcoin gives back last week's gain; about $47,600 on Dec 13, low near $42,500 on Dec 16, about $45,600 on Dec 17; the Dec 5 low of about $41,300 held. 2: an AI-written paper claims a new attack on the signature math; its author and Bitcoin developers call it impractical. 3: Strategy buys 500 coins, none sold, 853,500 held. 4: Fed card unchanged (no development since Dec 11). 5: $825.5M left U.S. Bitcoin funds on Dec 14–16, more than the prior week's $570.8M return. `HISTORICAL_HIGHLIGHTS` 14 → 14 (4 added, 4 removed to hold the cap). `FALLBACK_NEWS` all 4 replaced. |
-| headlines-archive | skipped (3.0 d of 25) | — |
-| deep-analysis | skipped (3.0 d of 6; Monday-only) | Thesis 0.45, watch list and forecast ledger are as Monday wrote them. |
-| plain-language | event (pinned `claude-opus-5-5`) | Light pass: four fields in `market-news.js`, about 20 words added, no cuts. `adoption.js`, `headlines.js`, `fallbacks.js` left as written. Reported that it did not read the memory directory, the artifacts file, `deep-analysis.js` or `forecast-ledger.js`. No glossary additions. |
+| fallbacks | skipped (4.0 d of 30) | — |
+| adoption | cadence (Sonnet 5.5) | Polled, **no edits**. `COMPANY_HOLDINGS`: Strategy's 853,500 confirmed by the Dec 14 8-K; no newer 8-K on EDGAR at run time. `COUNTRY_HOLDINGS` polled as a precaution, no edits. `ADOPTION_INDEX_TOP20`, `ADOPTION_DATA` not due. Several rows differ from the aggregator and could not be checked against a primary source; listed under "For the owner". |
+| market-news | cadence (Fable) | Four themes refined, one kept, none replaced. 1: Bitcoin down about 2.4% in the week to Dec 20, about $45,100 on Dec 21, while the Nasdaq 100 rose almost 6%. 2: Waystone, the developers' revised design (Dec 17); still no word on whether Bitcoin's curve is affected. 3: Strategy card kept byte-identical (the Dec 21 8-K was not yet filed). 4: European Central Bank and Bank of Japan raise rates; January Fed rise at about 83 in 100. 5: $902.3M left U.S. Bitcoin funds in the week to Dec 18. `HISTORICAL_HIGHLIGHTS` 14 → 14 (6 added, 6 removed to hold the cap). `FALLBACK_NEWS` all 4 replaced. |
+| headlines-archive | skipped (7.0 d of 25) | — |
+| deep-analysis | cadence (pinned deep-analyst) | Gate opened. Thesis **held at 0.45**. Four watch rows scored: Strategy purchase (85%) happened; fund-flow week positive (40%) did not; Trump Media sale by Dec 15 (40%) did not; Senate cloture on the crypto bill (10%) did not. `FORECAST_LEDGER` regenerated: 68 → 72 resolved, Brier 0.19 → 0.18 (rolling 20: 0.17). New rows: fund flows in the week ending Dec 24 (0.30), Strategy purchase by Dec 28 (0.85). Moved: top-ten holder sale by Jan 29 0.70 → 0.65; developers' drafts by Jan 31 0.65 → 0.70. New contrarian take (January catch-up) at 0.25. Memory 297,688 bytes of the 300,000 cap; `actors/trump-media.md` moved to `memory-archive/`. |
+| plain-language | event (pinned `claude-opus-5-5`) | 16 fields, about 201 words: 11 in `deep-analysis.js`, 2 in `market-news.js`, 3 in `forecast-ledger.js`. `headlines.js` left as written. Reported that it did not read the memory directory or the artifacts file. No glossary additions. |
 
-Manifest: fallbacks, adoption, market-news and plain-language set to 2026-12-17T11:20:07Z; headlines-archive and deep-analysis kept at Dec 14. `index.html` meta not touched.
+Manifest: adoption, market-news, deep-analysis and plain-language set to 2026-12-21T12:05:35Z; fallbacks kept at Dec 17, headlines-archive at Dec 14. `index.html` meta not touched.
 
 ### Readability
-- Cold-read test (context-free reader): 15 of 15 answers matched the Editor's intended answers; no card went back to the Editor. The reader still flagged spots it could not follow, listed under "For the owner".
-- Substantive cuts by the Editor: none.
-- Editor additions worth a look: the encryption card now says the best attack already known "has not broken Bitcoin's math". The Editor says this restates the card's own source and the headline card; it is new wording in that card.
-- Edit volume (Dec 6 → Dec 7 → Dec 14 → Dec 17): 30 → 255 → 225 → about 20 words. Today is not comparable: no deep-analysis prose was written, and that is where most edits land.
+- Cold-read test (context-free reader): every card answered on all three questions, but three sentences lost the reader and went back to the Editor once: what "close to a coin flip, leaning no" rates (now "the chance all three hold together"); Strategy's $365 million not adding up (now "$34 million went to cash, and the rest bought the coins"); "bars Bitcoin's current curve on its own" (now "allows Bitcoin's current curve only alongside a new option").
+- Substantive cuts by the Editor: the 853,500 / $75,392 / 40% clause in `body[2]` (still on the Strategy card); "the two forces behind the fall are still there" and "The Senate has left with no crypto law" in `body[4]`; "a calendar argument failed in November" in the contrarian body; "The migration is starting before the standard" in `crossCurrents[2].plain`.
+- Editor changes of substance worth a look: `crossCurrents[2].plain` said exchanges moved "millions of coins"; it now says "hundreds of thousands" (the source shows Binance moving about 506,000). `resolved[1].lesson` no longer says $902 million left "on six trading days in a row"; the six-day run spans two weeks.
+- Edit volume on Mondays (Dec 7 → Dec 14 → Dec 21): about 135 → 170 → 201 words. **It is not falling.** The same kind of leak from the analyst's private shorthand returns each week in `deep-analysis.js` ("both kinds of buyer", "either channel", "the count", "the two forces"). That points at the deep-analysis writer prompt, not at the Editor.
 
 ## For the owner
-- **Analysis tab is three days behind the cards, by design.** The price fell and fund withdrawals resumed after Monday's thesis was written. The watch row "fund flows positive for the week ending Dec 18" (0.40) now has three days of withdrawals against it; it scores on Monday.
-- **Twenty One Capital rests on a syndicated copy.** The 44,035 figure is from the company's Dec 4 release as carried by a news site; the company's own page and an SEC filing were not opened.
-- **Metaplanet not re-verified.** 44,000 is the stored figure; no December count was found. Its status text still describes July–September buying, while the market-news card says it may sell about 15% of its coins.
-- **Fund-flow figures are from a tracker, not Farside.** farside.co.uk returned 403 again. One outlet gives Dec 14 as −$288.9M against the tracker's −$293.1M.
-- **Stale last-resort figures.** `ETF_COMPLEX_FALLBACK` (as of Sep 16) could not be refreshed for the same reason. `GLOBAL_CRYPTO_HOLDERS_FALLBACK` (660M, 8%) is not supported by the Triple-A page the agent could reach, which shows only 2024 data (about 560M, 6.8%). Not changed; needs a decision.
-- **Record-high timestamp differs from CoinGecko.** Stored `FALLBACK_ATH_DATE` is 2025-10-06T18:57:42Z; CoinGecko now reports 10:57:42Z for the same $126,080. Left alone.
-- **Fed card is slightly dated.** It says "about 84 chances in 100" for a January rise (Dec 11 reading); the Dec 16 reading was 81.1%. The card's gate was closed, so it was not edited.
-- **Paper's posting day.** One outlet says Dec 15, the preprint's own notes say Dec 16; the cards use Dec 16. Expert reactions are quoted through press, not the original posts.
-- **Left out as secondary-only:** wallet-tracker reports of Trump Media and Metaplanet moving coins to exchanges.
-- **Cold-read reader's unanswered questions** (for the writers, not the Editor): why fund withdrawals move the price is explained only in the funds card, not the headline card; "one day of new supply" is not explained; the Fed card does not say why the 10-year rate or the shutdown belongs there; "five trading days of withdrawals in a row" beside a week of money returning reads as a contradiction without a linking clause.
-- **Carried from Monday, still open:** analyst memory near its 300,000-byte cap (a `/consolidate-deep-analysis` run before Monday would be safer); "fourteen times in sixteen" against "fourteen of seventeen" in rendered Analysis text; glossary proposals pending (now also elliptic curve, quantum computer, Trump Media, Metaplanet).
-- **Playbook text is behind.** `automations/publish-weekly/README.md` still lists the cron as `0 6 * * 1`; `automations/README.md` still lists the Publisher as Monday-only.
-- **Model note.** market-news was spawned with `model: fable`, which resolves to this session's Fable model, not necessarily the Fable 5.1 named in the playbook.
+- **Strategy's Dec 21 8-K** was not on EDGAR at about 06:40 ET. The corporate card and the 853,500 figure are a week old until Thursday's run picks it up.
+- **Adoption rows that differ from bitcointreasuries.net and were left alone** (no primary source reached): MARA 34,012 stored vs 20,415; Trump Media 12,062 vs 15,649 (press reports say far fewer); Bhutan 3,704 vs 518; Bullish 24,300 vs 22,000; CleanSpark 13,530 (matches its Nov 24 8-K) vs 7,543; El Salvador 7,681 vs about 7,870 (would pass the 1% gate; the Bitcoin Office page showed no balance). MARA, Trump Media and Bhutan are large gaps and worth a hand check.
+- **Secondary-source facts on the page:** the European Central Bank and Bank of Japan decisions (Reuters; the ECB's new rate level is deliberately not stated); the Senate adjournment and 50–47 confirmation vote (CoinDesk; the roll-call list is consistent); "first back-to-back losing year" (CoinDesk, not recomputed); Glassnode figures (via CoinDesk); gold and dollar levels (Kitco). Fund flows come from the TFTC tracker, not Farside directly.
+- **Open wording question for the drafter:** the protocol card says the dropped switch would have turned off "the larger curve"; the analysis says "the curve-based locks". One of them should be matched to the source.
+- **Two Nasdaq figures:** the Market Pulse card cites the Nasdaq 100 (almost 6%), the Analysis tab the Nasdaq Composite (5.5%), with nothing telling the reader they are different indexes.
+- **Memory headroom:** about 2.3 KB under the 300 KB cap; the next deep-analysis run has to condense before it writes.
+- Residual soft findings in refresh-owned files: two older read-only ledger `event` fields (`resolved[14]`, `resolved[54]`). The other 18 are in `thesis.js` and `strategy.js`.
