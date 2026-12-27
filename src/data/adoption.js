@@ -2,31 +2,37 @@
 // Weekly: COMPANY_HOLDINGS, COUNTRY_HOLDINGS. Quarterly: ADOPTION_INDEX_TOP20, ADOPTION_DATA.
 // Do not Read src/BitcoinDashboard.jsx to edit these — edit this file instead.
 
+// Triple-A's public country table: estimated owners as a share of population, 2023.
+// Left out: countries the table does not list, and rows whose printed rate does not
+// match their own owner and population counts (more than 0.75 points apart).
+export const ADOPTION_SOURCE = {
+  label: "triple-a.io",
+  url: "https://www.triple-a.io/cryptocurrency-ownership-data",
+  year: 2023,
+};
+
 export const ADOPTION_DATA = [
-  { country: "El Salvador", rate: 35.0, region: "LatAm", flag: "🇸🇻" },
   { country: "UAE", rate: 30.4, region: "MENA", flag: "🇦🇪" },
-  { country: "Turkey", rate: 25.6, region: "Europe", flag: "🇹🇷" },
-  { country: "Singapore", rate: 24.4, region: "APAC", flag: "🇸🇬" },
-  { country: "Argentina", rate: 23.5, region: "LatAm", flag: "🇦🇷" },
-  { country: "United States", rate: 21.0, region: "N. America", flag: "🇺🇸" },
-  { country: "Brazil", rate: 20.6, region: "LatAm", flag: "🇧🇷" },
-  { country: "South Africa", rate: 19.6, region: "Africa", flag: "🇿🇦" },
-  { country: "Nigeria", rate: 18.4, region: "Africa", flag: "🇳🇬" },
-  { country: "Philippines", rate: 13.5, region: "APAC", flag: "🇵🇭" },
-  { country: "Saudi Arabia", rate: 12.2, region: "MENA", flag: "🇸🇦" },
-  { country: "Vietnam", rate: 10.8, region: "APAC", flag: "🇻🇳" },
-  { country: "India", rate: 10.7, region: "APAC", flag: "🇮🇳" },
-  { country: "Thailand", rate: 10.5, region: "APAC", flag: "🇹🇭" },
-  { country: "Australia", rate: 10.0, region: "Oceania", flag: "🇦🇺" },
-  { country: "Indonesia", rate: 9.8, region: "APAC", flag: "🇮🇩" },
-  { country: "Colombia", rate: 9.5, region: "LatAm", flag: "🇨🇴" },
-  { country: "Germany", rate: 8.9, region: "Europe", flag: "🇩🇪" },
-  { country: "UK", rate: 8.5, region: "Europe", flag: "🇬🇧" },
-  { country: "Canada", rate: 8.2, region: "N. America", flag: "🇨🇦" },
-  { country: "France", rate: 7.8, region: "Europe", flag: "🇫🇷" },
-  { country: "Pakistan", rate: 7.5, region: "APAC", flag: "🇵🇰" },
-  { country: "South Korea", rate: 7.1, region: "APAC", flag: "🇰🇷" },
-  { country: "Japan", rate: 5.0, region: "APAC", flag: "🇯🇵" },
+  { country: "Vietnam", rate: 18.7, region: "APAC", flag: "🇻🇳" },
+  { country: "United States", rate: 13.7, region: "N. America", flag: "🇺🇸" },
+  { country: "Saudi Arabia", rate: 11.4, region: "MENA", flag: "🇸🇦" },
+  { country: "El Salvador", rate: 10.0, region: "LatAm", flag: "🇸🇻" },
+  { country: "South Africa", rate: 9.5, region: "Africa", flag: "🇿🇦" },
+  { country: "Thailand", rate: 9.3, region: "APAC", flag: "🇹🇭" },
+  { country: "India", rate: 7.1, region: "APAC", flag: "🇮🇳" },
+  { country: "UK", rate: 6.2, region: "Europe", flag: "🇬🇧" },
+  { country: "Philippines", rate: 6.1, region: "APAC", flag: "🇵🇭" },
+  { country: "Germany", rate: 5.8, region: "Europe", flag: "🇩🇪" },
+  { country: "Argentina", rate: 5.6, region: "LatAm", flag: "🇦🇷" },
+  { country: "Turkey", rate: 5.6, region: "Europe", flag: "🇹🇷" },
+  { country: "France", rate: 5.0, region: "Europe", flag: "🇫🇷" },
+  { country: "Colombia", rate: 4.8, region: "LatAm", flag: "🇨🇴" },
+  { country: "Indonesia", rate: 4.5, region: "APAC", flag: "🇮🇩" },
+  { country: "Canada", rate: 4.1, region: "N. America", flag: "🇨🇦" },
+  { country: "Pakistan", rate: 4.1, region: "APAC", flag: "🇵🇰" },
+  { country: "Japan", rate: 4.0, region: "APAC", flag: "🇯🇵" },
+  { country: "South Korea", rate: 3.9, region: "APAC", flag: "🇰🇷" },
+  { country: "Australia", rate: 2.8, region: "Oceania", flag: "🇦🇺" },
 ];
 
 export const ADOPTION_INDEX_TOP20 = [

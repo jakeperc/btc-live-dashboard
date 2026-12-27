@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { radioGroupKeyDown } from "../components/shared.jsx";
 import { FALLBACK_PRICE } from "../data/fallbacks.js";
-import { ADOPTION_DATA, ADOPTION_INDEX_TOP20, COUNTRY_HOLDINGS, COMPANY_HOLDINGS } from "../data/adoption.js";
+import { ADOPTION_DATA, ADOPTION_SOURCE, ADOPTION_INDEX_TOP20, COUNTRY_HOLDINGS, COMPANY_HOLDINGS } from "../data/adoption.js";
 import { fmt } from "../lib/format.js";
 import { useIsMobile } from "../hooks/ui.jsx";
 
@@ -55,8 +55,14 @@ export const AdoptionTab = ({ price }) => {
         <HoldingsTab price={price} />
       ) : view === "ownership" ? (
         <div>
+          <div style={{
+            padding: "10px 0 14px", fontSize: 12, color: "var(--text-dim)",
+            fontFamily: "var(--font-mono)", lineHeight: 1.55,
+          }}>
+            Share of each country's people who own crypto, estimated by Triple-A for {ADOPTION_SOURCE.year}. Surveys differ widely, so read these as rough sizes. Source: <a href={ADOPTION_SOURCE.url} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>{ADOPTION_SOURCE.label}</a>
+          </div>
           <div className="group-title-row" style={{ marginBottom: 6 }}>
-            <span className="group-title">Personal Adoption Rate</span>
+            <span className="group-title">Crypto Ownership by Country</span>
             <span className="group-title-rule" aria-hidden="true" />
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>

@@ -384,6 +384,9 @@ function checkAdoption(mod) {
     if (!isNum(a.rate)) fail(F, `ADOPTION_DATA[${i}].rate`, `must be a number (got ${show(a.rate)})`);
   });
 
+  const src = mod.ADOPTION_SOURCE;
+  if (!isObj(src) || !isNum(src.year) || !/^https:\/\//.test(src.url || "")) fail(F, "ADOPTION_SOURCE", "needs a year and an https url");
+
   const idx = mod.ADOPTION_INDEX_TOP20;
   if (!isArr(idx)) fail(F, "ADOPTION_INDEX_TOP20", `export missing or not an array (got ${show(idx)})`);
   else idx.forEach((c, i) => {
