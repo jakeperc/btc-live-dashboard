@@ -478,9 +478,8 @@ export const DashboardTab = ({ btc, setActiveTab }) => {
           />
           <StatStrip
             label="El Salvador"
-            value="Legal Tender"
-            sub={<>Since Sept 2021 · 35% ownership — highest in world · <SourceLink href="https://www.imf.org/en/Countries/SLV" label="imf.org" /></>}
-            valueColor="var(--status-up)"
+            value="Optional"
+            sub={<>Legal tender law of 2021, cut back in January 2025: nobody must accept it, and taxes are in dollars only · <SourceLink href="https://www.imf.org/en/publications/cr/issues/2025/03/03/el-salvador-request-for-extended-arrangement-under-the-extended-fund-facility-press-release-562921" label="imf.org" /></>}
           />
           <StatStrip
             label="Bhutan (Druk Holding)"
