@@ -15,6 +15,7 @@ import { MARKET_THEME, CURATED_MARKET_UPDATES } from "../src/data/market-news.js
 import { HISTORICAL_HIGHLIGHTS, SIX_MONTH_HIGHLIGHTS } from "../src/data/headlines.js";
 import {
   ADOPTION_DATA,
+  ADOPTION_SOURCE,
   ADOPTION_INDEX_TOP20,
   COUNTRY_HOLDINGS,
   COMPANY_HOLDINGS,
@@ -289,7 +290,7 @@ ${sovereign}
 ${corporate}
       </tbody>
     </table>
-    <h3>Estimated Ownership Rate by Country</h3>
+    <h3>Estimated Ownership Rate by Country (Triple-A, ${esc(ADOPTION_SOURCE.year)})</h3>
     <table>
       <thead><tr><th>Country</th><th>Region</th><th>Adoption %</th></tr></thead>
       <tbody>

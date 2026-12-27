@@ -51,7 +51,7 @@ Sub-1% drift with unchanged rank is noise — leave the row alone.
 
 **`ADOPTION_INDEX_TOP20`** — edit only if Chainalysis has published a new index since the last update. No partial-row edits.
 
-**`ADOPTION_DATA`** — edit only if Triple-A or Statista has published a fresh ownership-rate report. No partial-row edits.
+**`ADOPTION_DATA`** — edit only if Triple-A has published a newer country table. No partial-row edits.
 
 If a table is polled but every candidate change fails the gate, skip the `Edit` and report `polled, no material change`.
 
@@ -85,8 +85,8 @@ If a table is polled but every candidate change fails the gate, skip the `Edit` 
 
 ### Phase 4 — `ADOPTION_DATA` (quarterly)
 
-17. **Check Triple-A** and **Statista** for fresh crypto-ownership rates by country. Sort by `rate` descending.
-18. **If fresh data exists**: replace the array. Aim for ~24 countries (current array size). Preserve `region` taxonomy.
+17. **Check Triple-A's country table** (`ADOPTION_SOURCE.url`, all pages) for a newer data year. One source and one year for the whole table; never mix in another survey. Sort by `rate` descending.
+18. **If fresh data exists**: replace the array and `ADOPTION_SOURCE.year`. Skip a row whose printed rate is more than 0.75 points from owners / population. A country the table does not list stays out. Preserve `region` taxonomy.
 19. **Match flags to country names**.
 
 ### Phase 5 — Rebuild + report
@@ -137,7 +137,7 @@ If a table is polled but every candidate change fails the gate, skip the `Edit` 
 ```js
 {
   country: "El Salvador",   // full country name
-  rate: 35.0,               // % of population — one decimal place
+  rate: 10.0,               // % of population — one decimal place
   region: "LatAm",          // taxonomy: LatAm | Europe | MENA | N. America | Africa | APAC | Oceania
   flag: "🇸🇻",                // flag emoji
 }
