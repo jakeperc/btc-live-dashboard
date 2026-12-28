@@ -4,11 +4,12 @@
 - **Category:** Asset manager
 - **Role:** Issuer of IBIT — dominant U.S. spot Bitcoin ETF; institutional gateway
 - **First tracked:** MAY 18, 2026
-- **Last updated:** DEC 21, 2026
+- **Last updated:** DEC 28, 2026
 
 ## Snapshot
 
-- **DEC 21, 2026 — IBIT LED THE EXIT AGAIN, BUT ONLY JUST: −$433.2M OF −$902.3M (48%), WITH FBTC −$394.7M BESIDE IT.** Week to Dec 18 (TFTC): Dec 14 −$153.9M · Dec 15 −$140.7M · Dec 16 −$120.8M · Dec 17 −$36.4M · Dec 18 +$18.6M (the only inflow day — IBIT-led, FBTC +$3.0M). Composition read: unlike the six autumn exit weeks (IBIT 76–85%), this one was SHARED — the advisers who bought the Dec 7–9 dip sold it back; the "two channels" candidate took a non-instance (both negative, gap <$300M). IBIT has led no positive WEEK since October; the DEC 21 contrarian BULL makes "IBIT positive in two of January's four weeks" its observable, the DEC 14 BEAR "IBIT negative". Holdings not pulled (bitbo). PBIT effective ~Jan 2, 2027. [TFTC December](https://www.tftc.io/bitcoin-etf-flows/december-2026)
+- **DEC 28, 2026 — IBIT LED A POSITIVE WEEK FOR THE FIRST TIME SINCE OCTOBER — BY $60M, IN A $7M WEEK.** Week to Dec 24 (TFTC): Dec 21 −$102.0M · Dec 22 +$8.3M · Dec 23 +$58.7M · Dec 24 +$135.7M → **+$100.7M** (FBTC +$41.1M; the complex +$7.4M). Composition read: IBIT took the three positive days and the lead for the week — the "institutional channel returns" observable the DEC 21 BULL named for January showed up early and small (not a January week; not >$300M vs FBTC, so the two-channels candidate's gap rule is not met). The DEC 14 BEAR's "IBIT negative" clause is now moving against it. Holdings not pulled (bitbo). PBIT effective ~Jan 2, 2027. The Dec 31 row (0.40) and the Jan 8 week are the test: a second IBIT-led positive week is the first sign since October that a run can start. [TFTC December](https://www.tftc.io/bitcoin-etf-flows/december-2026)
+- **DEC 21, 2026 (condensed DEC 28; git) — IBIT LED THE EXIT AGAIN, BUT ONLY JUST: −$433.2M OF −$902.3M (48%), WITH FBTC −$394.7M BESIDE IT.** Six autumn exit weeks IBIT 76–85%; this one shared; the "two channels" candidate a non-instance.
 - **DEC 14, 2026 (condensed DEC 21; git) — IBIT SAT OUT THE REBOUND: +$42.2M OF A +$570.8M WEEK (FBTC +$606.1M), AFTER 85% OF THE EXIT.** Dec 7 −$119.6M while FBTC bought $340.4M; the institutional channel did not lead the return; `actors/fidelity.md` restore trigger half-met.
 - **DEC 7, 2026 (condensed DEC 14; git) — IBIT WAS 85% OF THE SECOND-LARGEST EXIT WEEK EVER (−$1,535.7M of −$1,798.9M) AND THE WHOLE OF THE ONE INFLOW DAY (Dec 2 +$221.5M).**
 - **NOV 23 / NOV 16 / NOV 9, 2026 (condensed; git):** two single-day outflow records (Nov 19 −$541.1M; Nov 20 −$544.7M) and 76% of the −$1,789.7M week; 85% of the −$1,065.5M rates week; the exit on both bookend days of the −$1,281.7M week.

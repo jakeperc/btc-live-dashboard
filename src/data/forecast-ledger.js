@@ -46,12 +46,12 @@
 // Check: npm run check:plain -- --file src/data/forecast-ledger.js
 
 export const FORECAST_LEDGER = {
-  asOf: "DEC 21, 2026",
+  asOf: "DEC 28, 2026",
   summary: {
-    nResolved: 72,
-    aggregateBrier: 0.18,
-    rolling20Brier: 0.17,
-    plain: "A Brier score grades forecasts from 0 (perfect) to 1; coin-flipping scores 0.25. Across 72 scored calls ours is 0.18, and 0.17 over the last 20. Our biggest errors: doubting Strategy's buying, expecting a gentler central bank, and misjudging when fund money moves.",
+    nResolved: 74,
+    aggregateBrier: 0.19,
+    rolling20Brier: 0.16,
+    plain: "A Brier score grades forecasts from 0 (perfect) to 1; coin-flipping scores 0.25. Across 74 scored calls ours is 0.19, and 0.16 over the last 20. Our biggest errors: doubting Strategy's buying, expecting a gentler central bank, and misjudging when fund money moves.",
     byCategory: [
       {
         category: "macro",
@@ -61,15 +61,15 @@ export const FORECAST_LEDGER = {
       },
       {
         category: "corporate",
-        n: 19,
-        meanResidual: -0.27,
-        plain: "We keep doubting Strategy, the biggest Bitcoin-holding company: fifteen of nineteen times it did more than we expected. We also expected Trump Media to report a sale; it did not.",
+        n: 20,
+        meanResidual: -0.26,
+        plain: "We keep doubting Strategy, the biggest Bitcoin-holding company: sixteen of twenty times it did more than we expected. We also half-expected Trump Media to report a sale; it did not.",
       },
       {
         category: "etf",
-        n: 16,
-        meanResidual: 0.09,
-        plain: "Six times we were too hopeful that fund money would return; once we called a return unlikely after the crash, and $571 million came back. We still lean too hopeful.",
+        n: 17,
+        meanResidual: 0.04,
+        plain: "Six times we were too hopeful that fund money would return; twice we doubted a return and it came, by $571 million and then $7 million. Near even overall.",
       },
       {
         category: "regulation",
@@ -92,14 +92,42 @@ export const FORECAST_LEDGER = {
     ],
     bands: [
       { range: "0–10%", n: 13, hitRate: 0 },
-      { range: "10–30%", n: 13, hitRate: 0.46 },
+      { range: "10–30%", n: 14, hitRate: 0.5 },
       { range: "30–50%", n: 17, hitRate: 0.29 },
       { range: "50–70%", n: 22, hitRate: 0.55 },
-      { range: "70–90%", n: 6, hitRate: 1 },
+      { range: "70–90%", n: 7, hitRate: 1 },
       { range: "90–100%", n: 1, hitRate: 1 },
     ],
   },
   resolved: [
+    {
+      id: "2026-12-28-strategy-purchase-dec-21-or-28",
+      made: "DEC 21, 2026",
+      window: "by Dec 28, 2026",
+      resolvedOn: "DEC 28, 2026",
+      category: "corporate",
+      event: "Strategy, the firm that holds more Bitcoin than any other, reports at least one Bitcoin purchase in its weekly filing of December 21 or December 28.",
+      probability: 0.85,
+      outcome: "hit",
+      brier: 0.0225,
+      count: 1,
+      lesson: "The December 21 filing showed 1,500 coins bought at $45,551, its largest purchase since September, paid with new shares. Five times that sum bought back its fixed-dividend shares. We gave a purchase 85% odds, and it bought, as it has in fourteen of fifteen filings.",
+      source: { label: "SEC EDGAR — Strategy Form 8-K filed December 21, 2026 (period Dec 14–20): 1,500 BTC bought for $68.3M at $45,551 average, funded by MSTR share sales ($629.5M net, of which $328.3M repurchased STRC and $232.9M went to USD Cash); holdings 855,000 BTC at $75,340 average; no bitcoin sales mentioned", url: "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm" },
+    },
+    {
+      id: "2026-12-28-etf-holiday-week-to-dec-24",
+      made: "DEC 21, 2026",
+      window: "by Dec 24, 2026",
+      resolvedOn: "DEC 28, 2026",
+      category: "etf",
+      event: "More money comes into the U.S. Bitcoin funds than leaves in the holiday-shortened week ending December 24.",
+      probability: 0.3,
+      outcome: "hit",
+      brier: 0.49,
+      count: 1,
+      lesson: "About $7 million came in over four days, almost all on Christmas Eve, so the week was positive by a hair. We gave it 30% odds. In a quiet holiday week the direction is near chance; our rule of thumb read it as a trend.",
+      source: { label: "TFTC (Farside Investors data) — U.S. spot Bitcoin ETF daily flows, December 2026: Dec 21 −$216.7M · Dec 22 −$77.4M · Dec 23 +$19.8M · Dec 24 +$281.7M; four trading days +$7.4M (IBIT +$100.7M, FBTC +$41.1M)", url: "https://www.tftc.io/bitcoin-etf-flows/december-2026" },
+    },
     {
       id: "2026-12-21-strategy-purchase-dec-14-or-21",
       made: "DEC 14, 2026",
@@ -1068,6 +1096,6 @@ export const FORECAST_LEDGER = {
       source: { label: "CoinDesk — Clarity Act clears the U.S. Senate committee (May 14)", url: "https://www.coindesk.com/policy/2026/05/14/clarity-act-clears-u-s-senate-committee-on-its-way-to-a-final-test-in-congress" },
     },
   ],
-  openCount: 12,
+  openCount: 13,
 };
-// openCount: 6 rendered watch rows (Dec 21) + 6 memory-only rows (Friday close below $40,000 by Jan 1; confirmed attack on Bitcoin's signatures by Mar 31; Strategy sale in any filing by Jan 25; H.R. 8957 by Dec 31; CFTC NPRM by Dec 31; second IPO by Dec 31).
+// openCount: 6 rendered watch rows (Dec 28) + 7 memory-only rows (Friday close below $40,000 by Jan 1; confirmed attack on Bitcoin's signatures by Mar 31; Strategy sale in any filing by Jan 25; H.R. 8957 by Dec 31; CFTC NPRM by Dec 31; second IPO by Dec 31; the Jan 9 difficulty adjustment is an increase).

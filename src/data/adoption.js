@@ -63,11 +63,11 @@ export const COUNTRY_HOLDINGS = [
   { country: "China", flag: "🇨🇳", btc: 190000, method: "PlusToken Seizure (status unclear)", status: "Possibly sold off through coin-anonymizing services" },
   { country: "United Kingdom", flag: "🇬🇧", btc: 61000, method: "Law enforcement seizures", status: "Held / Partial sales" },
   { country: "Ukraine", flag: "🇺🇦", btc: 46351, method: "Donations + seizures", status: "Defense & humanitarian use" },
-  { country: "El Salvador", flag: "🇸🇻", btc: 7681, method: "Government purchases", status: "Strategic reserve (first nation)" },
+  { country: "El Salvador", flag: "🇸🇻", btc: 7878, method: "Government purchases", status: "Strategic reserve (first nation)" },
   { country: "UAE", flag: "🇦🇪", btc: 6420, method: "Strategic allocation", status: "Government Bitcoin reserve" },
-  { country: "Bhutan", flag: "🇧🇹", btc: 3704, method: "Hydroelectric-powered mining (halted 2025)", status: "70% liquidated through Jul 2026 — mining halted, ongoing sales" },
   { country: "Kazakhstan", flag: "🇰🇿", btc: 3544, method: "Government allocation", status: "Strategic reserve" },
   { country: "North Korea", flag: "🇰🇵", btc: 803, method: "Cybercrime / hacking (est.)", status: "Holdings collapsed post-enforcement (2026)" },
+  { country: "Bhutan", flag: "🇧🇹", btc: 518, method: "Hydroelectric-powered mining (halted 2025)", status: "Most tracked coins have moved out; Bhutan has disputed selling" },
   { country: "Germany", flag: "🇩🇪", btc: 0, method: "Sold all seized BTC in 2024", status: "No holdings" },
 ];
 
