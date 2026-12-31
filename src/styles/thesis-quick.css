@@ -62,7 +62,7 @@
 .tq-door-phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .tq-door-phase {
   display: flex; flex-direction: column; gap: 6px; padding: 14px; min-height: 44px;
-  border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border-subtle); border-top-width: 2px;
+  border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border-subtle);
   text-align: left; cursor: pointer; color: inherit; font: inherit; transition: border-color .15s ease, transform .15s ease;
 }
 .tq-door-phase:hover, .tq-door-phase:focus-visible { border-color: var(--accent-bitcoin); }

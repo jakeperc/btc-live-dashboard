@@ -318,9 +318,8 @@ export const DashboardTab = ({ btc, setActiveTab }) => {
             }}>
               {CURATED_MARKET_UPDATES.map((update, index) => (
                 <div key={update.title} className="curated-card card-hover" style={{
-                  background: "linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-elevated) 100%)",
+                  background: "color-mix(in srgb, var(--accent-bitcoin) 7%, var(--bg-card))",
                   border: "1px solid var(--border-subtle)",
-                  borderTop: "2px solid var(--accent-bitcoin)",
                   borderRadius: "var(--radius-lg)",
                   padding: "18px 18px 16px",
                   minHeight: 184,

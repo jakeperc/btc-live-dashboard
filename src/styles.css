@@ -376,9 +376,8 @@
   background: var(--bg-card-elevated) !important;
 }
 :root[data-theme="light"] .thesis-hardness-footnote {
-  background: var(--bg-card-soft) !important;
+  background: color-mix(in srgb, #f7931a 9%, var(--bg-card)) !important;
   color: var(--text-muted) !important;
-  border-left-color: var(--border-accent) !important;
 }
 
 /* ── Thesis: comparison matrix ── */
@@ -1750,9 +1749,8 @@ button, a, [role="button"], [role="tab"], [role="radio"] { -webkit-tap-highlight
   line-height: 1.65;
   margin-top: 14px;
   padding: 12px 16px;
-  background: #0f1426;
-  border-left: 2px solid #f7931a55;
-  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, #f7931a 8%, #0f1426);
+  border-radius: 8px;
 }
 
 /* ─── Thesis: Properties matrix ─── */
@@ -2585,15 +2583,17 @@ button, a, [role="button"], [role="tab"], [role="radio"] { -webkit-tap-highlight
   gap: 12px;
 }
 .strategy-mistake-card {
-  background: var(--bg-card, #111629);
+  background: color-mix(in srgb, #ef4444 8%, var(--bg-card, #111629));
   border: 1px solid var(--border-subtle, #242b49);
-  border-top: 3px solid #ef4444;
   border-radius: 12px;
   padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-height: 158px;
+}
+:root[data-theme="light"] .strategy-mistake-card {
+  background: color-mix(in srgb, #ef4444 7%, var(--bg-card)) !important;
 }
 .strategy-mistake-num {
   font-family: 'JetBrains Mono', monospace;
