@@ -7,20 +7,20 @@
 //   Older than the 4-week cutoff so they don't overlap HISTORICAL_HIGHLIGHTS.
 
 export const HISTORICAL_HIGHLIGHTS = [
-  { date: "Dec 28", title: "Bitcoin slips to about $48,200 after President Trump announces a U.S. military strike on Cuba; gold falls too", source: "CoinDesk", tag: "MARKETS", important: true },
+  { date: "Dec 31", title: "Bitcoin rises to about $51,400, its highest price since December 4; it is still about 42% lower than a year ago", source: "CoinDesk", tag: "MARKETS", important: true },
+  { date: "Dec 30", title: "Five U.S. agencies urge a quick move away from a family of encryption that includes the kind Bitcoin uses; they do not name Bitcoin or say how weak the math is", source: "NIST", tag: "PROTOCOL", important: true },
+  { date: "Dec 30", title: "Bitcoin developers revise Waystone, their plan for stronger coin locks, to let wallets keep using today's lock by itself; the plan still has no start date", source: "Delving Bitcoin", tag: "PROTOCOL", important: true },
+  { date: "Dec 30", title: "Federal Reserve meeting notes show almost all officials expect to raise interest rates again; Bitcoin dips to about $48,200, then recovers", source: "Federal Reserve", tag: "FED", important: true },
+  { date: "Dec 28", title: "Strategy reports buying no Bitcoin in Christmas week and selling none; it still holds 855,000 coins", source: "SEC EDGAR", tag: "CORPORATE", important: true },
   { date: "Dec 28", title: "Mt. Gox, the exchange that collapsed in 2014, moves about 34,400 Bitcoin worth $1.66 billion to new addresses; it has not said why", source: "CoinDesk", tag: "MARKETS", important: true },
   { date: "Dec 27", title: "The difficulty of earning new Bitcoin falls 5.94%, putting it on course for its first yearly decline since Bitcoin began in 2009", source: "CoinDesk", tag: "MINING", important: true },
-  { date: "Dec 25", title: "Bitcoin passes $50,000 on Christmas Day for the first time since December 10, in quiet holiday trading", source: "Cointelegraph", tag: "MARKETS", important: true },
-  { date: "Dec 24", title: "Investors add about $282 million to U.S. Bitcoin funds, the most in a day since December 8; December is still down about $1.7 billion", source: "TFTC", tag: "ETFs", important: true },
   { date: "Dec 23", title: "U.S. prices rose 3.8% in the year to November by the measure the Federal Reserve watches most; Bitcoin slips to about $46,100, then recovers", source: "Bureau of Economic Analysis", tag: "MACRO", important: true },
   { date: "Dec 22", title: "Anthropic publishes a review of developers' plan for stronger Bitcoin locks; Bitcoin jumps about 5% in two hours, though the review does not address the reported encryption weakness", source: "CoinDesk", tag: "PROTOCOL", important: true },
   { date: "Dec 21", title: "Strategy reports buying 1,500 Bitcoin at about $45,551 each and selling none; it holds 855,000. South Korea's Bitmax says it will sell all 551.5 of its coins", source: "SEC EDGAR", tag: "CORPORATE", important: true },
   { date: "Dec 17", title: "Bitcoin developers post Waystone, a revised plan for addresses locked with stronger math; it drops a disputed off-switch and sets no date", source: "Delving Bitcoin", tag: "PROTOCOL", important: true },
-  { date: "Dec 17", title: "Block, the company behind Cash App, agrees to a $964 million penalty after U.S. prosecutors charge it with weak checks against money laundering, including in Bitcoin transfers", source: "Cointelegraph", tag: "REGULATION", important: true },
   { date: "Dec 9", title: "The Federal Reserve raises its interest rate a quarter point to a range of 4% to 4.25% and forecasts two more rises in 2027; a day later November consumer prices show a 3.7% yearly rise", source: "Federal Reserve", tag: "FED", important: true },
   { date: "Dec 7", title: "The New York Times reports that Anthropic and OpenAI found a 'serious mathematical attack' on elliptic curves, the math behind Bitcoin's signatures; how bad it is and which curves it affects are not known", source: "The Block", tag: "PROTOCOL", important: true },
   { date: "Dec 5", title: "Bitcoin falls to about $41,300, its lowest since early 2024, after a U.S. encryption warning; it ends a ninth losing week in a row about 23% lower and 63% below its record", source: "CoinDesk", tag: "MARKETS", important: true },
-  { date: "Dec 4", title: "Trump Media is reported to face a demand for more collateral on a $200 million loan secured by its Bitcoin; Japan's Metaplanet says it may sell about 15% of its coins", source: "CoinDesk", tag: "CORPORATE", important: true },
 ];
 
 export const SIX_MONTH_HIGHLIGHTS = [
