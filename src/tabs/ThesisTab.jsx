@@ -656,7 +656,7 @@ export const ThesisHero = () => {
             <div style={{ fontSize: 11, color: "#f7931a", fontWeight: 900, letterSpacing: 1.5, textTransform: "uppercase", fontFamily: "'JetBrains Mono', monospace", marginBottom: 12 }}>
               The Bitcoin Thesis
             </div>
-            <blockquote style={{ margin: "0 0 16px", padding: "2px 0 2px 14px", borderLeft: "2px solid #f7931a55" }}>
+            <blockquote style={{ margin: "0 0 16px" }}>
               <div style={{ fontSize: 16, fontWeight: 700, color: "#e4e8f5", fontFamily: "'Outfit', sans-serif", fontStyle: "italic", lineHeight: 1.4 }}>
                 “{THESIS_EPIGRAPH.quote}”
               </div>
@@ -1472,7 +1472,7 @@ export const ThesisLongFormDoor = ({ onOpen }) => {
               type="button"
               className="tq-door-phase"
               onClick={() => onOpen(p.anchor)}
-              style={{ borderTopColor: THESIS_PHASES[i].accent }}
+              style={{ background: `color-mix(in srgb, ${THESIS_PHASES[i].accent} 9%, var(--bg-card))` }}
             >
               <span className="tq-door-phase-num" style={{ color: THESIS_PHASES[i].accent }}>{p.num} · {p.label}</span>
               <span className="tq-door-phase-title">{p.title}</span>
